@@ -1,0 +1,2531 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evan W. McConnell, Ph.D. — Portfolio</title>
+  <style>
+    /* ═══════════════════════════════════════════════
+   DESIGN SYSTEM — CSS CUSTOM PROPERTIES
+═══════════════════════════════════════════════ */
+    :root {
+      /* Palette: Deep Slate + Electric Teal */
+      --color-bg: #f0f4f8;
+      --color-surface: #ffffff;
+      --color-surface-alt: #e8eef5;
+      --color-nav-bg: rgba(240, 244, 248, 0.75);
+      --color-primary: #0a2540;
+      --color-accent: #00c2a8;
+      --color-accent-2: #007a6e;
+      --color-accent-glow: rgba(0, 194, 168, 0.25);
+      --color-text: #1a2e42;
+      --color-text-muted: #4a6580;
+      --color-text-light: #7a95ad;
+      --color-border: #ccd8e4;
+      --color-hero-grad-a: #0a2540;
+      --color-hero-grad-b: #0d3d5c;
+      --color-hero-grad-c: #00c2a8;
+      --color-badge-bg: rgba(0, 194, 168, 0.12);
+      --color-badge-text: #007a6e;
+      --color-shimmer-a: rgba(255, 255, 255, 0);
+      --color-shimmer-b: rgba(255, 255, 255, 0.35);
+      --color-shadow: rgba(10, 37, 64, 0.10);
+      --color-shadow-hover: rgba(10, 37, 64, 0.20);
+      --color-timeline: #00c2a8;
+      --color-node: #0a2540;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji";
+      --font-mono: "SF Mono", "Fira Code", "Cascadia Code", Consolas, "Courier New", monospace;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+      --space-3xl: 4rem;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-pill: 999px;
+
+      --nav-height: 64px;
+      --transition-fast: 150ms ease;
+      --transition-mid: 250ms ease;
+      --transition-slow: 400ms ease;
+
+      --shadow-sm: 0 1px 3px var(--color-shadow), 0 1px 2px var(--color-shadow);
+      --shadow-md: 0 4px 12px var(--color-shadow);
+      --shadow-lg: 0 8px 24px var(--color-shadow);
+      --shadow-hover: 0 12px 32px var(--color-shadow-hover);
+    }
+
+    :root.dark {
+      --color-bg: #080f1a;
+      --color-surface: #0f1e30;
+      --color-surface-alt: #162840;
+      --color-nav-bg: rgba(8, 15, 26, 0.80);
+      --color-primary: #e0eaf5;
+      --color-accent: #00c2a8;
+      --color-accent-2: #00e8cc;
+      --color-accent-glow: rgba(0, 194, 168, 0.20);
+      --color-text: #ccdae8;
+      --color-text-muted: #7a9ab8;
+      --color-text-light: #4a6a88;
+      --color-border: #1e3450;
+      --color-hero-grad-a: #040d18;
+      --color-hero-grad-b: #081828;
+      --color-hero-grad-c: #004d42;
+      --color-badge-bg: rgba(0, 194, 168, 0.15);
+      --color-badge-text: #00c2a8;
+      --color-shimmer-a: rgba(255, 255, 255, 0);
+      --color-shimmer-b: rgba(255, 255, 255, 0.12);
+      --color-shadow: rgba(0, 0, 0, 0.40);
+      --color-shadow-hover: rgba(0, 0, 0, 0.60);
+      --color-timeline: #00c2a8;
+      --color-node: #00c2a8;
+    }
+
+    /* ═══════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.7;
+      letter-spacing: 0.01em;
+      transition: background-color var(--transition-slow), color var(--transition-slow);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--color-accent);
+      text-decoration: none;
+      transition: color var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    a:hover {
+      color: var(--color-accent-2);
+      text-decoration: underline;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: var(--font-sans);
+      color: var(--color-primary);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      transition: color var(--transition-slow);
+    }
+
+    :root.dark h1,
+    :root.dark h2,
+    :root.dark h3,
+    :root.dark h4 {
+      color: var(--color-primary);
+    }
+
+    /* ═══════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════ */
+    @keyframes underline-grow {
+      from {
+        width: 0;
+      }
+
+      to {
+        width: 100%;
+      }
+    }
+
+    @keyframes fade-in-up {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -200% center;
+      }
+
+      100% {
+        background-position: 200% center;
+      }
+    }
+
+    @keyframes pulse-glow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 var(--color-accent-glow);
+      }
+
+      50% {
+        box-shadow: 0 0 0 8px var(--color-accent-glow);
+      }
+    }
+
+    @keyframes hero-float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    /* Fade-in-up for scroll reveal */
+    .fade-card {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity var(--transition-slow), transform var(--transition-slow);
+    }
+
+    .fade-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ═══════════════════════════════════════════════
+   LAYOUT UTILITIES
+═══════════════════════════════════════════════ */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 var(--space-xl);
+    }
+
+    .section-wrapper {
+      padding: var(--space-3xl) 0 var(--space-xl);
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--color-primary);
+      margin-bottom: var(--space-xl);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-accent), transparent);
+      border-radius: var(--radius-pill);
+      margin-left: var(--space-sm);
+    }
+
+    /* ═══════════════════════════════════════════════
+   CARD BASE
+═══════════════════════════════════════════════ */
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-md);
+      transition:
+        transform var(--transition-mid),
+        box-shadow var(--transition-mid),
+        background-color var(--transition-slow),
+        border-color var(--transition-slow);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* ═══════════════════════════════════════════════
+   1. STICKY NAV BAR
+═══════════════════════════════════════════════ */
+    #main-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      z-index: 1000;
+      background: var(--color-nav-bg);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-bottom: 1px solid var(--color-border);
+      transition: background var(--transition-slow), border-color var(--transition-slow);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-xl);
+      gap: var(--space-md);
+    }
+
+    .nav-wordmark {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-primary);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color var(--transition-fast);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-wordmark:hover {
+      color: var(--color-accent);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: nowrap;
+      overflow: hidden;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--radius-sm);
+      transition: color var(--transition-fast), background var(--transition-fast);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-accent);
+      background: var(--color-badge-bg);
+      text-decoration: none;
+    }
+
+    .nav-links a.active {
+      color: var(--color-accent);
+      background: var(--color-badge-bg);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    /* Dark/Light toggle */
+    #theme-toggle {
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-pill);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background var(--transition-mid), border-color var(--transition-mid), transform var(--transition-fast);
+      color: var(--color-text);
+    }
+
+    #theme-toggle:hover {
+      transform: scale(1.1);
+      background: var(--color-badge-bg);
+    }
+
+    /* Hamburger */
+    #hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      padding: 8px;
+      transition: background var(--transition-fast);
+    }
+
+    #hamburger:hover {
+      background: var(--color-badge-bg);
+    }
+
+    #hamburger span {
+      display: block;
+      height: 2px;
+      background: var(--color-text);
+      border-radius: 2px;
+      transition: transform var(--transition-mid), opacity var(--transition-mid);
+    }
+
+    /* Mobile nav */
+    #mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      background: var(--color-nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--color-border);
+      padding: var(--space-md) var(--space-xl);
+      z-index: 999;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transform: translateY(-10px);
+      opacity: 0;
+      transition: transform var(--transition-mid), opacity var(--transition-mid);
+    }
+
+    #mobile-nav.open {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    #mobile-nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-md);
+      transition: color var(--transition-fast), background var(--transition-fast);
+      text-decoration: none;
+    }
+
+    #mobile-nav a:hover,
+    #mobile-nav a.active {
+      color: var(--color-accent);
+      background: var(--color-badge-bg);
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      #hamburger {
+        display: flex;
+      }
+
+      #mobile-nav {
+        display: flex;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════
+   2. HERO HEADER
+═══════════════════════════════════════════════ */
+    #hero {
+      padding-top: calc(var(--nav-height) + var(--space-2xl));
+      padding-bottom: var(--space-3xl);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg,
+          var(--color-hero-grad-a) 0%,
+          var(--color-hero-grad-b) 60%,
+          var(--color-hero-grad-c) 100%);
+      border-radius: var(--radius-xl);
+      padding: var(--space-3xl) var(--space-2xl);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(0, 194, 168, 0.2);
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0, 194, 168, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(0, 194, 168, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-name-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-name {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .hero-credential {
+      display: inline-block;
+      background: rgba(0, 194, 168, 0.25);
+      border: 1px solid rgba(0, 194, 168, 0.5);
+      color: #00e8cc;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      vertical-align: middle;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-underline {
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-accent), transparent);
+      border-radius: var(--radius-pill);
+      margin-bottom: var(--space-xl);
+      animation: underline-grow 1s ease forwards;
+      animation-delay: 0.3s;
+      width: 0;
+    }
+
+    .hero-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      backdrop-filter: blur(4px);
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+      text-decoration: none;
+    }
+
+    .contact-chip:hover {
+      background: rgba(0, 194, 168, 0.2);
+      border-color: rgba(0, 194, 168, 0.5);
+      color: #ffffff;
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .hero-social {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all var(--transition-mid);
+      text-decoration: none;
+    }
+
+    .social-btn:hover {
+      background: rgba(0, 194, 168, 0.25);
+      border-color: var(--color-accent);
+      color: #ffffff;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 194, 168, 0.3);
+      text-decoration: none;
+    }
+
+    /* ═══════════════════════════════════════════════
+   3. PROFESSIONAL SUMMARY
+═══════════════════════════════════════════════ */
+    #summary .summary-card {
+      border-left: 4px solid var(--color-accent);
+      position: relative;
+      padding-left: var(--space-2xl);
+    }
+
+    .summary-quote-mark {
+      position: absolute;
+      top: var(--space-md);
+      left: var(--space-lg);
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--color-accent);
+      opacity: 0.3;
+      font-family: Georgia, serif;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .summary-text {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--color-text);
+    }
+
+    .summary-text p+p {
+      margin-top: var(--space-md);
+    }
+
+    /* ═══════════════════════════════════════════════
+   4. TECHNICAL SKILLS
+═══════════════════════════════════════════════ */
+    .skills-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .skill-group {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg) var(--space-xl);
+      transition: background var(--transition-slow), border-color var(--transition-slow);
+    }
+
+    .skill-group-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--space-sm);
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .skill-pill {
+      display: inline-block;
+      background: var(--color-badge-bg);
+      color: var(--color-badge-text);
+      border: 1px solid rgba(0, 194, 168, 0.2);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+      cursor: default;
+    }
+
+    .skill-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--color-accent-glow);
+      background: rgba(0, 194, 168, 0.2);
+    }
+
+    /* ═══════════════════════════════════════════════
+   5. WORK EXPERIENCE — TIMELINE
+═══════════════════════════════════════════════ */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--color-timeline), transparent);
+      border-radius: var(--radius-pill);
+    }
+
+    .company-group {
+      margin-bottom: var(--space-2xl);
+    }
+
+    .company-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      position: relative;
+    }
+
+    .company-header::before {
+      content: '';
+      position: absolute;
+      left: -26px;
+      width: 14px;
+      height: 14px;
+      background: var(--color-node);
+      border: 3px solid var(--color-bg);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--color-timeline);
+      transition: background var(--transition-slow), border-color var(--transition-slow);
+    }
+
+    .company-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .company-location {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      font-weight: 400;
+    }
+
+    .role-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg) var(--space-xl);
+      margin-bottom: var(--space-md);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-mid), box-shadow var(--transition-mid), background var(--transition-slow), border-color var(--transition-slow);
+      position: relative;
+    }
+
+    .role-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .role-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .role-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .date-badge {
+      display: inline-block;
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      transition: background var(--transition-slow), border-color var(--transition-slow);
+    }
+
+    .role-intro {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      line-height: 1.65;
+      margin-bottom: var(--space-md);
+    }
+
+    /* Accordion */
+    details.role-details summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      padding: 6px 14px;
+      background: var(--color-badge-bg);
+      border: 1px solid rgba(0, 194, 168, 0.2);
+      border-radius: var(--radius-pill);
+      transition: background var(--transition-fast), transform var(--transition-fast);
+      user-select: none;
+    }
+
+    details.role-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.role-details summary:hover {
+      background: rgba(0, 194, 168, 0.2);
+    }
+
+    details.role-details[open] summary .arrow {
+      transform: rotate(180deg);
+    }
+
+    details.role-details summary .arrow {
+      display: inline-block;
+      transition: transform var(--transition-mid);
+      font-style: normal;
+    }
+
+    .role-bullets {
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .role-bullets li {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--color-text);
+      padding-left: var(--space-lg);
+      position: relative;
+    }
+
+    .role-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--color-accent);
+      font-size: 0.75rem;
+      top: 3px;
+    }
+
+    .role-bullets li strong {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    /* ═══════════════════════════════════════════════
+   6. EDUCATION
+═══════════════════════════════════════════════ */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .edu-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-mid), box-shadow var(--transition-mid), background var(--transition-slow), border-color var(--transition-slow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .edu-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+    }
+
+    .edu-icon {
+      font-size: 2rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    .edu-degree {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .edu-institution {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-xs);
+    }
+
+    .edu-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    /* ═══════════════════════════════════════════════
+   7. RESEARCH EXPERIENCE
+═══════════════════════════════════════════════ */
+    .research-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .research-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-left: 3px solid var(--color-accent);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-mid), box-shadow var(--transition-mid), background var(--transition-slow), border-color var(--transition-slow);
+    }
+
+    .research-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .research-role {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .research-lab {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-sm);
+    }
+
+    .research-bullets {
+      margin-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .research-bullets li {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--color-text);
+      padding-left: var(--space-lg);
+      position: relative;
+    }
+
+    .research-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--color-accent);
+      font-size: 0.72rem;
+      top: 3px;
+    }
+
+    .research-bullets li strong {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    /* ═══════════════════════════════════════════════
+   8. AWARDS & FELLOWSHIPS
+═══════════════════════════════════════════════ */
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .award-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition-mid), box-shadow var(--transition-mid), background var(--transition-slow), border-color var(--transition-slow);
+    }
+
+    .award-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Shimmer on hover */
+    .award-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg,
+          var(--color-shimmer-a) 40%,
+          var(--color-shimmer-b) 50%,
+          var(--color-shimmer-a) 60%);
+      background-size: 200% 100%;
+      opacity: 0;
+      transition: opacity var(--transition-mid);
+      pointer-events: none;
+      border-radius: var(--radius-lg);
+    }
+
+    .award-card:hover::after {
+      opacity: 1;
+      animation: shimmer 1.2s ease infinite;
+    }
+
+    .award-icon {
+      font-size: 1.8rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    .award-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      line-height: 1.35;
+      margin-bottom: var(--space-xs);
+    }
+
+    .award-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .award-year {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      background: var(--color-badge-bg);
+      border: 1px solid rgba(0, 194, 168, 0.2);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .award-org {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ═══════════════════════════════════════════════
+   9. PRESENTATIONS — TABS
+═══════════════════════════════════════════════ */
+    .tab-bar {
+      display: flex;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all var(--transition-mid);
+    }
+
+    .tab-btn:hover {
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+      background: var(--color-badge-bg);
+    }
+
+    .tab-btn.active-tab {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px var(--color-accent-glow);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active-panel {
+      display: block;
+    }
+
+    .presentation-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .presentation-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-mid), box-shadow var(--transition-mid), background var(--transition-slow), border-color var(--transition-slow);
+    }
+
+    .presentation-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .pres-year-badge {
+      flex-shrink: 0;
+      background: var(--color-badge-bg);
+      border: 1px solid rgba(0, 194, 168, 0.2);
+      color: var(--color-accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .pres-content {
+      flex: 1;
+    }
+
+    .pres-event {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 2px;
+    }
+
+    .pres-location {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+    }
+
+    .pres-title {
+      font-size: 0.85rem;
+      color: var(--color-text);
+      font-style: italic;
+      margin-top: var(--space-xs);
+    }
+
+    .pres-description {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      margin-top: var(--space-xs);
+      line-height: 1.55;
+    }
+
+    /* ═══════════════════════════════════════════════
+   10. PUBLICATIONS
+═══════════════════════════════════════════════ */
+    .filter-bar {
+      display: flex;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all var(--transition-mid);
+    }
+
+    .filter-btn:hover {
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+      background: var(--color-badge-bg);
+    }
+
+    .filter-btn.active-filter {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #ffffff;
+    }
+
+    :root.dark .filter-btn.active-filter {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #080f1a;
+    }
+
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .pub-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-mid), box-shadow var(--transition-mid), background var(--transition-slow), border-color var(--transition-slow);
+    }
+
+    .pub-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .pub-card.hidden {
+      display: none;
+    }
+
+    .pub-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .first-author-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pub-year {
+      display: inline-block;
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background var(--transition-slow), border-color var(--transition-slow);
+    }
+
+    .pub-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      line-height: 1.45;
+      margin-bottom: var(--space-xs);
+    }
+
+    .pub-authors {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      line-height: 1.55;
+      margin-bottom: var(--space-xs);
+    }
+
+    .pub-authors strong {
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+
+    .pub-journal {
+      font-size: 0.82rem;
+      color: var(--color-text-light);
+      font-style: italic;
+    }
+
+    /* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+    footer {
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      padding: var(--space-xl) 0;
+      margin-top: var(--space-3xl);
+      text-align: center;
+      transition: background var(--transition-slow), border-color var(--transition-slow);
+    }
+
+    .footer-text {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 var(--space-md);
+      }
+
+      .hero-card {
+        padding: var(--space-xl) var(--space-lg);
+      }
+
+      .hero-name {
+        font-size: 2rem;
+      }
+
+      .edu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .awards-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+
+      .timeline {
+        padding-left: 24px;
+      }
+
+      .company-header::before {
+        left: -20px;
+      }
+
+      #summary .summary-card {
+        padding-left: var(--space-xl);
+      }
+
+      .summary-quote-mark {
+        left: var(--space-sm);
+        font-size: 3rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-wordmark {
+        font-size: 0.82rem;
+      }
+
+      .hero-name {
+        font-size: 1.7rem;
+      }
+
+      .section-title {
+        font-size: 1.3rem;
+      }
+
+      .awards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════
+   PRINT STYLESHEET
+═══════════════════════════════════════════════ */
+    @media print {
+      * {
+        animation: none !important;
+        transition: none !important;
+        box-shadow: none !important;
+      }
+
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 11pt;
+        line-height: 1.5;
+        max-width: 100%;
+        margin: 0;
+      }
+
+      #main-nav,
+      #mobile-nav,
+      #theme-toggle,
+      #hamburger,
+      .filter-bar,
+      .tab-bar,
+      details summary {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0 0.5in;
+      }
+
+      .section-wrapper {
+        padding: 0.3in 0 0.2in;
+        page-break-before: auto;
+      }
+
+      #hero {
+        padding-top: 0.3in;
+      }
+
+      .hero-card {
+        background: #fff !important;
+        border: 2px solid #000 !important;
+        border-radius: 0 !important;
+        color: #000 !important;
+      }
+
+      .hero-name {
+        color: #000 !important;
+        font-size: 22pt;
+      }
+
+      .hero-credential {
+        background: #eee !important;
+        color: #000 !important;
+        border: 1px solid #999 !important;
+      }
+
+      .contact-chip,
+      .social-btn {
+        background: #f5f5f5 !important;
+        color: #000 !important;
+        border: 1px solid #ccc !important;
+      }
+
+      .card,
+      .role-card,
+      .edu-card,
+      .research-card,
+      .award-card,
+      .pub-card,
+      .presentation-card,
+      .skill-group {
+        background: #fff !important;
+        border: 1px solid #ccc !important;
+        border-radius: 0 !important;
+        page-break-inside: avoid;
+        transform: none !important;
+      }
+
+      .fade-card {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      details {
+        display: block !important;
+      }
+
+      details>*:not(summary) {
+        display: block !important;
+      }
+
+      .pub-card.hidden {
+        display: block !important;
+      }
+
+      .tab-panel {
+        display: block !important;
+      }
+
+      .tab-panel::before {
+        content: attr(data-label);
+        font-weight: bold;
+        font-size: 12pt;
+        display: block;
+        margin-bottom: 8pt;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 4pt;
+      }
+
+      .edu-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .awards-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        color: #000 !important;
+      }
+
+      a {
+        color: #000 !important;
+        text-decoration: underline;
+      }
+
+      .section-title::after {
+        display: none;
+      }
+
+      .timeline::before {
+        display: none;
+      }
+
+      .company-header::before {
+        display: none;
+      }
+
+      footer {
+        display: none;
+      }
+
+      @page {
+        margin: 0.5in;
+        size: letter;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════
+     1. STICKY NAV BAR
+═══════════════════════════════════════════ -->
+  <nav id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-wordmark" aria-label="Scroll to top">Evan W. McConnell</a>
+
+      <div class="nav-links" role="menubar" aria-label="Section navigation">
+        <a href="#summary" role="menuitem">Summary</a>
+        <a href="#skills" role="menuitem">Skills</a>
+        <a href="#experience" role="menuitem">Experience</a>
+        <a href="#education" role="menuitem">Education</a>
+        <a href="#research" role="menuitem">Research</a>
+        <a href="#awards" role="menuitem">Awards</a>
+        <a href="#presentations" role="menuitem">Presentations</a>
+        <a href="#publications" role="menuitem">Publications</a>
+      </div>
+
+      <div class="nav-right">
+        <button id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle dark/light mode">🌙</button>
+        <button id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div id="mobile-nav" role="navigation" aria-label="Mobile navigation">
+    <a href="#summary">Summary</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#research">Research</a>
+    <a href="#awards">Awards</a>
+    <a href="#presentations">Presentations</a>
+    <a href="#publications">Publications</a>
+  </div>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════
+     2. HERO HEADER
+═══════════════════════════════════════════ -->
+    <section id="hero" aria-label="Hero header">
+      <div class="container">
+        <div class="hero-card fade-card">
+          <div class="hero-name-row">
+            <h1 class="hero-name">Evan W. McConnell</h1>
+            <span class="hero-credential">Ph.D.</span>
+          </div>
+          <div class="hero-underline"></div>
+
+          <div class="hero-contact" aria-label="Contact information">
+            <a href="mailto:ewmcconnell@gmail.com" class="contact-chip" aria-label="Email">
+              <span>✉</span> ewmcconnell@gmail.com
+            </a>
+            <span class="contact-chip">
+              <span>📍</span> Hillsborough, NC 27278
+            </span>
+          </div>
+
+          <div class="hero-social" aria-label="Social and professional profiles">
+            <a href="https://www.linkedin.com/in/ewmcc/" class="social-btn" target="_blank" rel="noopener noreferrer"
+              aria-label="LinkedIn profile">
+              #️⃣ LinkedIn
+            </a>
+            <a href="https://github.com/ewmcc" class="social-btn" target="_blank" rel="noopener noreferrer"
+              aria-label="GitHub profile">
+              💻 GitHub
+            </a>
+            <a href="https://scholar.google.com/citations?user=i1eAiXMAAAAJ&hl=en" class="social-btn" target="_blank"
+              rel="noopener noreferrer" aria-label="Google Scholar profile">
+              📜 Google Scholar
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+     3. PROFESSIONAL SUMMARY
+═══════════════════════════════════════════ -->
+    <section id="summary" class="section-wrapper" aria-labelledby="summary-heading">
+      <div class="container">
+        <h2 class="section-title" id="summary-heading">Professional Summary</h2>
+        <div class="card summary-card fade-card">
+          <span class="summary-quote-mark" aria-hidden="true">"</span>
+          <div class="summary-text">
+            <p>Automation scientist and software developer with a Ph.D. in Analytical Chemistry and 6+ years of industry
+              experience designing automated laboratory systems in clinical diagnostics. Lead automation scientist in
+              R&D at Labcorp, architecting end-to-end workflows integrating liquid handling robotics,
+              analytical instrumentation, and custom software for laboratory data pipelines and automated review.</p>
+            <p>Recognized technical leader with strong publication record and a history of translating complex
+              laboratory processes into production-grade automated workflows. Experienced in AI/ML applications for
+              laboratory environments including LLM workflows, agent-based systems, and automated analytical reporting.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+     4. TECHNICAL SKILLS
+═══════════════════════════════════════════ -->
+    <section id="skills" class="section-wrapper" aria-labelledby="skills-heading">
+      <div class="container">
+        <h2 class="section-title" id="skills-heading">Technical Skills</h2>
+        <div class="skills-grid">
+
+          <div class="skill-group fade-card">
+            <div class="skill-group-label">Programming</div>
+            <div class="skill-pills" role="list" aria-label="Programming languages">
+              <span class="skill-pill" role="listitem">Python</span>
+              <span class="skill-pill" role="listitem">R</span>
+              <span class="skill-pill" role="listitem">SQL</span>
+              <span class="skill-pill" role="listitem">JavaScript</span>
+              <span class="skill-pill" role="listitem">HTML/CSS</span>
+              <span class="skill-pill" role="listitem">AutoIt</span>
+              <span class="skill-pill" role="listitem">VBScript</span>
+              <span class="skill-pill" role="listitem">VBA</span>
+              <span class="skill-pill" role="listitem">Batch</span>
+              <span class="skill-pill" role="listitem">Bash</span>
+            </div>
+          </div>
+
+          <div class="skill-group fade-card">
+            <div class="skill-group-label">Frameworks & Tools</div>
+            <div class="skill-pills" role="list" aria-label="Frameworks and tools">
+              <span class="skill-pill" role="listitem">Shiny</span>
+              <span class="skill-pill" role="listitem">Flask</span>
+              <span class="skill-pill" role="listitem">Dash</span>
+              <span class="skill-pill" role="listitem">Markdown</span>
+              <span class="skill-pill" role="listitem">REST APIs</span>
+              <span class="skill-pill" role="listitem">Git/GitHub</span>
+              <span class="skill-pill" role="listitem">Web Scraping</span>
+            </div>
+          </div>
+
+          <div class="skill-group fade-card">
+            <div class="skill-group-label">Automation & Robotics</div>
+            <div class="skill-pills" role="list" aria-label="Automation and robotics">
+              <span class="skill-pill" role="listitem">Hamilton Microlab STAR (VENUS &amp; HSL)</span>
+              <span class="skill-pill" role="listitem">Tecan Freedom EVO (EVOware)</span>
+              <span class="skill-pill" role="listitem">Laboratory Workflow Automation</span>
+              <span class="skill-pill" role="listitem">Instrument Integration</span>
+            </div>
+          </div>
+
+          <div class="skill-group fade-card">
+            <div class="skill-group-label">Data Systems</div>
+            <div class="skill-pills" role="list" aria-label="Data systems">
+              <span class="skill-pill" role="listitem">Laboratory Data Pipelines</span>
+              <span class="skill-pill" role="listitem">Automated Data Review Systems</span>
+              <span class="skill-pill" role="listitem">Scientific Computing</span>
+              <span class="skill-pill" role="listitem">Data Validation Workflows</span>
+              <span class="skill-pill" role="listitem">Structured Data Processing</span>
+            </div>
+          </div>
+
+          <div class="skill-group fade-card">
+            <div class="skill-group-label">AI &amp; Data Science</div>
+            <div class="skill-pills" role="list" aria-label="AI and data science">
+              <span class="skill-pill" role="listitem">LangChain</span>
+              <span class="skill-pill" role="listitem">AWS Bedrock</span>
+              <span class="skill-pill" role="listitem">AWS Redshift</span>
+              <span class="skill-pill" role="listitem">Agent-Based Systems</span>
+              <span class="skill-pill" role="listitem">LLM-Driven Analytical Reporting</span>
+            </div>
+          </div>
+
+          <div class="skill-group fade-card">
+            <div class="skill-group-label">Instrumentation</div>
+            <div class="skill-pills" role="list" aria-label="Instrumentation">
+              <span class="skill-pill" role="listitem">LC-MS/MS (SCIEX)</span>
+              <span class="skill-pill" role="listitem">LC-MS/MS (Thermo)</span>
+              <span class="skill-pill" role="listitem">LC-MS/MS (Waters)</span>
+              <span class="skill-pill" role="listitem">LC-MS/MS (Agilent)</span>
+              <span class="skill-pill" role="listitem">LC-MS/MS (Shimadzu)</span>
+              <span class="skill-pill" role="listitem">ICP-MS (PerkinElmer)</span>
+              <span class="skill-pill" role="listitem">Flow Cytometer (BD)</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+     5. WORK EXPERIENCE — TIMELINE
+═══════════════════════════════════════════ -->
+    <section id="experience" class="section-wrapper" aria-labelledby="experience-heading">
+      <div class="container">
+        <h2 class="section-title" id="experience-heading">Work Experience</h2>
+        <div class="timeline">
+
+          <!-- Labcorp -->
+          <div class="company-group fade-card">
+            <div class="company-header">
+              <div>
+                <div class="company-name">Labcorp</div>
+                <div class="company-location">Burlington, NC</div>
+              </div>
+            </div>
+
+            <!-- Scientist II -->
+            <article class="role-card">
+              <div class="role-header">
+                <div class="role-title">Scientist II</div>
+                <span class="date-badge">2023–Present</span>
+              </div>
+              <p class="role-intro">Lead automation scientist for Corporate R&D supporting clinical toxicology and
+                specialty diagnostics at Labcorp's Center for Esoteric Testing, designing software and data
+                infrastructure that integrates laboratory robotics, analytical instrumentation, and automated data
+                analysis pipelines.</p>
+              <details class="role-details">
+                <summary aria-label="Toggle responsibilities">
+                  Show responsibilities <span class="arrow" aria-hidden="true">▾</span>
+                </summary>
+                <ul class="role-bullets">
+                  <li><strong>Architect end-to-end automation platforms</strong> integrating Hamilton and Tecan robotics
+                    with LC-MS instrumentation and analytical data pipelines for scalable, reproducible clinical
+                    workflows.</li>
+                  <li><strong>Design and deploy laboratory data infrastructure</strong> connecting instruments to
+                    centralized databases, real-time monitoring dashboards, and automated reporting systems.</li>
+                  <li><strong>Develop internal automation software</strong> to streamline workflows, eliminate manual
+                    data handling, and automate run-list generation and data review.</li>
+                  <li><strong>Lead AI-driven initiatives</strong> using LLM-based pipelines on AWS Bedrock for
+                    structured report generation and chromatographic anomaly detection across large LC-MS datasets.</li>
+                  <li><strong>Provide technical leadership</strong> for the R&D Automation Group, supervising one
+                    research associate and mentoring a programmer analyst while defining cross-departmental automation
+                    strategy.</li>
+                  <li><strong>Co-developed and delivered internal AI training</strong> covering LLM architectures,
+                    Amazon Bedrock, APIs, and agent-based automation systems.</li>
+                </ul>
+              </details>
+            </article>
+
+            <!-- Scientist I -->
+            <article class="role-card">
+              <div class="role-header">
+                <div class="role-title">Scientist I</div>
+                <span class="date-badge">2019–2023</span>
+              </div>
+              <p class="role-intro">Contributed to novel assay development and validation in a regulated clinical
+                laboratory environment, with a growing focus on automation as a tool for improving throughput,
+                reproducibility, and compliance.</p>
+              <details class="role-details">
+                <summary aria-label="Toggle responsibilities">
+                  Show responsibilities <span class="arrow" aria-hidden="true">▾</span>
+                </summary>
+                <ul class="role-bullets">
+                  <li><strong>Developed and validated LC-MS/MS clinical assays</strong> from feasibility through
+                    implementation under regulated environment and GxP standards.</li>
+                  <li><strong>Built automated sample preparation workflows</strong> using Hamilton STAR and Tecan
+                    Freedom EVO robotics for high-throughput clinical testing.</li>
+                  <li><strong>Authored scripts and software utilities</strong> for data parsing, run-list generation,
+                    and reporting — bridging bench science with programmatic problem-solving and laying the groundwork
+                    for a dedicated automation role.</li>
+                </ul>
+              </details>
+            </article>
+
+          </div><!-- /company-group -->
+        </div><!-- /timeline -->
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+     6. EDUCATION
+═══════════════════════════════════════════ -->
+    <section id="education" class="section-wrapper" aria-labelledby="education-heading">
+      <div class="container">
+        <h2 class="section-title" id="education-heading">Education</h2>
+        <div class="edu-grid">
+
+          <article class="edu-card fade-card">
+            <div class="edu-icon" aria-hidden="true">🎓</div>
+            <div class="edu-degree">Ph.D. — Analytical Chemistry</div>
+            <div class="edu-institution">University of North Carolina at Chapel Hill</div>
+            <div class="edu-meta">
+              <span class="date-badge">2014–2019</span>
+              <span class="date-badge">Chapel Hill, NC</span>
+            </div>
+          </article>
+
+          <article class="edu-card fade-card">
+            <div class="edu-icon" aria-hidden="true">🎓</div>
+            <div class="edu-degree">B.S. — Chemistry (summa cum laude)</div>
+            <div class="edu-institution">The University of Alabama</div>
+            <div class="edu-meta">
+              <span class="date-badge">2010–2014</span>
+              <span class="date-badge">Tuscaloosa, AL</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+     7. RESEARCH EXPERIENCE
+═══════════════════════════════════════════ -->
+    <section id="research" class="section-wrapper" aria-labelledby="research-heading">
+      <div class="container">
+        <h2 class="section-title" id="research-heading">Research Experience</h2>
+        <div class="research-list">
+
+          <article class="research-card fade-card">
+            <div class="research-role">Graduate Research Assistant</div>
+            <div class="research-lab">
+              Dr. Leslie M. Hicks' Laboratory — University of North Carolina at Chapel Hill
+              <span class="date-badge" style="margin-left:8px;">2014–2019</span>
+            </div>
+            <ul class="research-bullets">
+              <li><strong>Developed bioinformatic pipelines in R and Python</strong> to process and summarize
+                large-scale quantitative proteomics datasets for biological discovery.</li>
+              <li><strong>Applied LC-MS/MS-based quantitative proteomics</strong> with chemical enrichment methods
+                targeting post-translational modifications, including reversible cysteine oxidation and phosphorylation.
+              </li>
+            </ul>
+          </article>
+
+          <article class="research-card fade-card">
+            <div class="research-role">Research Assistant</div>
+            <div class="research-lab">
+              UNC-Chapel Hill Mass Spectrometry Core Laboratory — University of North Carolina at Chapel Hill
+              <span class="date-badge" style="margin-left:8px;">2016–2017</span>
+            </div>
+            <ul class="research-bullets">
+              <li><strong>Developed tailored analytical methods</strong> for a broad range of academic and industry
+                samples, demonstrating versatility across varied project demands.</li>
+              <li><strong>Validated and launched an LC-SRM panel assay</strong> for quantification of major
+                phytohormones across plant species and tissues.</li>
+            </ul>
+          </article>
+
+          <article class="research-card fade-card">
+            <div class="research-role">Undergraduate Research Assistant</div>
+            <div class="research-lab">
+              Dr. Laura S. Busenlehner's Laboratory — The University of Alabama
+              <span class="date-badge" style="margin-left:8px;">2011–2014</span>
+            </div>
+            <ul class="research-bullets">
+              <li><strong>Applied H/D exchange LC-MS/MS</strong> to characterize cadmium exposure as an agonist of human
+                estrogen receptor-α, building foundational mass spectrometry and data analysis skills.</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+     8. AWARDS & FELLOWSHIPS
+═══════════════════════════════════════════ -->
+    <section id="awards" class="section-wrapper" aria-labelledby="awards-heading">
+      <div class="container">
+        <h2 class="section-title" id="awards-heading">Awards &amp; Fellowships</h2>
+        <div class="awards-grid">
+
+          <article class="award-card fade-card">
+            <div class="award-icon" aria-hidden="true">🏆</div>
+            <div class="award-name">CSO R&amp;D Laboratorian of the Year</div>
+            <div class="award-meta">
+              <span class="award-year">2023</span>
+              <span class="award-org">Labcorp</span>
+            </div>
+          </article>
+
+          <article class="award-card fade-card">
+            <div class="award-icon" aria-hidden="true">🌟</div>
+            <div class="award-name">Summer Fellowship in Analytical Chemistry</div>
+            <div class="award-meta">
+              <span class="award-year">2019</span>
+              <span class="award-org">Eastman Chemical Company</span>
+            </div>
+          </article>
+
+          <article class="award-card fade-card">
+            <div class="award-icon" aria-hidden="true">🏅</div>
+            <div class="award-name">Edmister Floyd Student Teaching Award</div>
+            <div class="award-meta">
+              <span class="award-year">2018</span>
+              <span class="award-org">UNC-Chapel Hill</span>
+            </div>
+          </article>
+
+          <article class="award-card fade-card">
+            <div class="award-icon" aria-hidden="true">🌟</div>
+            <div class="award-name">James T. Dobbins Fellowship</div>
+            <div class="award-meta">
+              <span class="award-year">2018</span>
+              <span class="award-org">UNC-Chapel Hill</span>
+            </div>
+          </article>
+
+          <article class="award-card fade-card">
+            <div class="award-icon" aria-hidden="true">🌟</div>
+            <div class="award-name">Matthew Stuart Morrison Summer Fellowship</div>
+            <div class="award-meta">
+              <span class="award-year">2014</span>
+              <span class="award-org">UNC-Chapel Hill</span>
+            </div>
+          </article>
+
+          <article class="award-card fade-card">
+            <div class="award-icon" aria-hidden="true">🏅</div>
+            <div class="award-name">Outstanding Chemistry Undergraduate Student Award</div>
+            <div class="award-meta">
+              <span class="award-year">2013</span>
+              <span class="award-org">The University of Alabama</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+     9. PRESENTATIONS — TABS
+═══════════════════════════════════════════ -->
+    <section id="presentations" class="section-wrapper" aria-labelledby="presentations-heading">
+      <div class="container">
+        <h2 class="section-title" id="presentations-heading">Presentations</h2>
+
+        <div class="tab-bar" role="tablist" aria-label="Presentation categories">
+          <button class="tab-btn active-tab" role="tab" aria-selected="true" aria-controls="tab-short"
+            id="btn-short">Short Courses</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-oral" id="btn-oral">Oral
+            Presentations</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-poster" id="btn-poster">Poster
+            Presentations</button>
+        </div>
+
+        <!-- Short Courses -->
+        <div class="tab-panel active-panel fade-card" id="tab-short" role="tabpanel" aria-labelledby="btn-short"
+          data-label="Short Courses">
+          <div class="presentation-list">
+            <article class="presentation-card">
+              <span class="pres-year-badge">2025</span>
+              <div class="pres-content">
+                <div class="pres-event">MSACL Annual Conference &amp; Exhibits</div>
+                <div class="pres-location">Montreal, Canada</div>
+                <div class="pres-title">Automation 201: Streamlining Clinical Lab Workflows</div>
+                <div class="pres-description">CME-certified, 12-hour course covering automated liquid handling systems,
+                  laboratory data flow, instrument integration, and human-centered design for clinical automation.</div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Oral Presentations -->
+        <div class="tab-panel fade-card" id="tab-oral" role="tabpanel" aria-labelledby="btn-oral"
+          data-label="Oral Presentations">
+          <div class="presentation-list">
+            <article class="presentation-card">
+              <span class="pres-year-badge">2023</span>
+              <div class="pres-content">
+                <div class="pres-event">Labcorp R&amp;D Summit</div>
+                <div class="pres-location">Morrisville, NC</div>
+              </div>
+            </article>
+            <article class="presentation-card">
+              <span class="pres-year-badge">2019</span>
+              <div class="pres-content">
+                <div class="pres-event">UNC Mass Spectrometry Seminar Series</div>
+                <div class="pres-location">Chapel Hill, NC</div>
+              </div>
+            </article>
+            <article class="presentation-card">
+              <span class="pres-year-badge">2018</span>
+              <div class="pres-content">
+                <div class="pres-event">MCBIOS Conference</div>
+                <div class="pres-location">Starkville, MS</div>
+              </div>
+            </article>
+            <article class="presentation-card">
+              <span class="pres-year-badge">2018</span>
+              <div class="pres-content">
+                <div class="pres-event">Triangle Area Mass Spectrometry (TAMS) Discussion Group</div>
+                <div class="pres-location">RTP, NC</div>
+              </div>
+            </article>
+            <article class="presentation-card">
+              <span class="pres-year-badge">2016</span>
+              <div class="pres-content">
+                <div class="pres-event">UNC Proteomics Discussion Group</div>
+                <div class="pres-location">Chapel Hill, NC</div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Poster Presentations -->
+        <div class="tab-panel fade-card" id="tab-poster" role="tabpanel" aria-labelledby="btn-poster"
+          data-label="Poster Presentations">
+          <div class="presentation-list">
+            <article class="presentation-card">
+              <span class="pres-year-badge">2024</span>
+              <div class="pres-content">
+                <div class="pres-event">SLAS International Conference</div>
+                <div class="pres-location">Boston, MA</div>
+              </div>
+            </article>
+            <article class="presentation-card">
+              <span class="pres-year-badge">2023</span>
+              <div class="pres-content">
+                <div class="pres-event">MSACL Annual Conference</div>
+                <div class="pres-location">Monterrey, CA</div>
+              </div>
+            </article>
+            <article class="presentation-card">
+              <span class="pres-year-badge">2016, 2018, 2019, 2022</span>
+              <div class="pres-content">
+                <div class="pres-event">ASMS Conference on Mass Spectrometry and Allied Topics</div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+     10. PUBLICATIONS
+═══════════════════════════════════════════ -->
+    <section id="publications" class="section-wrapper" aria-labelledby="publications-heading">
+      <div class="container">
+        <h2 class="section-title" id="publications-heading">Publications</h2>
+
+        <div class="filter-bar" role="group" aria-label="Filter publications">
+          <button class="filter-btn active-filter" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" data-filter="first" aria-pressed="false">First Author</button>
+          <button class="filter-btn" data-filter="middle" aria-pressed="false">Middle Author</button>
+        </div>
+
+        <div class="pub-list" id="pub-list">
+
+          <!-- ── FIRST AUTHOR ── -->
+          <article class="pub-card fade-card" data-type="first">
+            <div class="pub-header">
+              <div>
+                <span class="first-author-badge">First Author</span>
+              </div>
+              <span class="pub-year">2020</span>
+            </div>
+            <div class="pub-title">Maleimide-Based Chemical Proteomics for Quantitative Analysis of Cysteine Reactivity
+            </div>
+            <div class="pub-authors"><strong>McConnell, E. W.</strong>, Smythers, A. L., and Hicks, L. M.</div>
+            <div class="pub-journal"><em>J Am Soc Mass Spectrom</em>, 31 (8), 1697–1705.</div>
+          </article>
+
+          <article class="pub-card fade-card" data-type="first">
+            <div class="pub-header">
+              <div>
+                <span class="first-author-badge">First Author</span>
+              </div>
+              <span class="pub-year">2019</span>
+            </div>
+            <div class="pub-title">Proteome-wide analysis of cysteine reactivity during effector-triggered immunity
+            </div>
+            <div class="pub-authors"><strong>McConnell, E. W.</strong>, Berg, P., Westlake, T. J., Wilson, K. M.,
+              Popescu, G. V., Hicks, L. M., and Popescu, S. C.</div>
+            <div class="pub-journal"><em>Plant Physiol</em>, 179 (4), 1248–1264.</div>
+          </article>
+
+          <article class="pub-card fade-card" data-type="first">
+            <div class="pub-header">
+              <div>
+                <span class="first-author-badge">First Author</span>
+              </div>
+              <span class="pub-year">2018</span>
+            </div>
+            <div class="pub-title">The phosphorylated redox proteome of Chlamydomonas reinhardtii: Revealing novel means
+              for regulation of protein structure and function</div>
+            <div class="pub-authors"><strong>McConnell, E. W.</strong>, Werth, E. G., and Hicks, L. M.</div>
+            <div class="pub-journal"><em>Redox Biol</em>, 17, 35–46.</div>
+          </article>
+
+          <!-- ── MIDDLE AUTHOR ── -->
+          <article class="pub-card fade-card" data-type="middle">
+            <div class="pub-header">
+              <div></div>
+              <span class="pub-year">2026</span>
+            </div>
+            <div class="pub-title">Automation and performance validation of the pooled donor basophil activation test
+              for chronic urticaria using the Hamilton STAR system</div>
+            <div class="pub-authors">Chavez, J., <strong>McConnell, E. W.</strong>, Alcalde, R., Grover, A., Boles, D.,
+              Shuford, C. M., Grant, R. P., Valcour, A., and Wills, S.</div>
+            <div class="pub-journal"><em>J Immunol Methods</em>, 546, 114009.</div>
+          </article>
+
+          <article class="pub-card fade-card" data-type="middle">
+            <div class="pub-header">
+              <div></div>
+              <span class="pub-year">2023</span>
+            </div>
+            <div class="pub-title">Pre-analytical conditions influencing analysis of folate in dried plasma microsamples
+            </div>
+            <div class="pub-authors">Shuford, C. M., <strong>McConnell, E. W.</strong>, Dee S., and Grant R. P.</div>
+            <div class="pub-journal"><em>J Mass Spectrom Adv Clin Lab</em>, 28, 1–8.</div>
+          </article>
+
+          <article class="pub-card fade-card" data-type="middle">
+            <div class="pub-header">
+              <div></div>
+              <span class="pub-year">2022</span>
+            </div>
+            <div class="pub-title">Abscisic acid-controlled redox proteome of Arabidopsis and its regulation by
+              heterotrimeric Gβ protein</div>
+            <div class="pub-authors">Smythers, A. L., Bhatnagar, N., Ha, C., Majumdar, P., <strong>McConnell, E.
+                W.</strong>, Mohanasundaram, B., Hicks, L. M., Pandey, S.</div>
+            <div class="pub-journal"><em>New Phytol</em>, 236 (2), 447–463.</div>
+          </article>
+
+          <article class="pub-card fade-card" data-type="middle">
+            <div class="pub-header">
+              <div></div>
+              <span class="pub-year">2020</span>
+            </div>
+            <div class="pub-title">Photosynthetic Metabolism and Nitrogen Reshuffling Are Regulated by Reversible
+              Cysteine Thiol Oxidation Following Nitrogen Deprivation in Chlamydomonas</div>
+            <div class="pub-authors">Smythers, A. L., <strong>McConnell, E. W.</strong>, Lewis, H. C., Mubarek, S. N.,
+              and Hicks, L. M.</div>
+            <div class="pub-journal"><em>Plants</em>, 9 (6), 784.</div>
+          </article>
+
+          <article class="pub-card fade-card" data-type="middle">
+            <div class="pub-header">
+              <div></div>
+              <span class="pub-year">2020</span>
+            </div>
+            <div class="pub-title">Label-Free Quantitative Phosphoproteomics for Algae</div>
+            <div class="pub-authors">Ford, M. M., Lawrence, S. R., Werth, E. G., <strong>McConnell, E. W.</strong>, and
+              Hicks, L. M.</div>
+            <div class="pub-journal"><em>Methods Mol Biol</em>, 2139, 197–211.</div>
+          </article>
+
+          <article class="pub-card fade-card" data-type="middle">
+            <div class="pub-header">
+              <div></div>
+              <span class="pub-year">2019</span>
+            </div>
+            <div class="pub-title">Inhibition of TOR in Chlamydomonas reinhardtii Leads to Rapid Cysteine Oxidation
+              Reflecting Sustained Physiological Changes</div>
+            <div class="pub-authors">Ford, M. M., Smythers, A. L., <strong>McConnell, E. W.</strong>, Lowery, S. C.,
+              Kolling, D. R. J., and Hicks, L. M.</div>
+            <div class="pub-journal"><em>Cells</em>, 8 (10), 1171.</div>
+          </article>
+
+          <article class="pub-card fade-card" data-type="middle">
+            <div class="pub-header">
+              <div></div>
+              <span class="pub-year">2019</span>
+            </div>
+            <div class="pub-title">Evaluation of linear models and missing value imputation for the analysis of
+              peptide-centric proteomics</div>
+            <div class="pub-authors">Berg, P., <strong>McConnell, E. W.</strong>, Hicks, L. M., Popescu, S. C., and
+              Popescu, G. V.</div>
+            <div class="pub-journal"><em>BMC Bioinformatics</em>, 20 (2), 102.</div>
+          </article>
+
+          <article class="pub-card fade-card" data-type="middle">
+            <div class="pub-header">
+              <div></div>
+              <span class="pub-year">2019</span>
+            </div>
+            <div class="pub-title">The Nucleotide-Dependent Interactome of Rice Heterotrimeric G-Protein α–Subunit</div>
+            <div class="pub-authors">Biswal, A. K., <strong>McConnell, E. W.</strong>, Werth, E. G., Lo, S. F., Yu, S.
+              M., Hicks, L. M., and Jones, A. M.</div>
+            <div class="pub-journal"><em>Proteomics</em>, 19 (9), e1800385.</div>
+          </article>
+
+          <article class="pub-card fade-card" data-type="middle">
+            <div class="pub-header">
+              <div></div>
+              <span class="pub-year">2018</span>
+            </div>
+            <div class="pub-title">SVM-SulfoSite: A support vector machine based predictor for sulfenylation sites</div>
+            <div class="pub-authors">Al-Barakati, H. J., <strong>McConnell, E. W.</strong>, Hicks, L. M., Poole, L. B.,
+              Newman, R. H., and KC, D. B.</div>
+            <div class="pub-journal"><em>Sci Rep</em>, 8 (1), 11288.</div>
+          </article>
+
+          <article class="pub-card fade-card" data-type="middle">
+            <div class="pub-header">
+              <div></div>
+              <span class="pub-year">2018</span>
+            </div>
+            <div class="pub-title">Investigating the effect of Target of Rapamycin kinase inhibition on the
+              Chlamydomonas reinhardtii phosphoproteome: from known homologs to new targets</div>
+            <div class="pub-authors">Werth, E. G., <strong>McConnell, E. W.</strong>, Lianez, I. C., Perrine, Z.,
+              Crespo, J. L., Umen, J. G., and Hicks, L. M.</div>
+            <div class="pub-journal"><em>New Phytol</em>, 221 (1), 247–260.</div>
+          </article>
+
+          <article class="pub-card fade-card" data-type="middle">
+            <div class="pub-header">
+              <div></div>
+              <span class="pub-year">2017</span>
+            </div>
+            <div class="pub-title">The "PepSAVI-MS" Pipeline for Natural Product Bioactive Peptide Discovery</div>
+            <div class="pub-authors">Kirkpatrick, C. L., Broberg, C. A., McCool, E. N., Lee, W. J., Chao, A.,
+              <strong>McConnell, E. W.</strong>, Pritchard, D. A., Hebert, M., Fleeman, R., Adams, J., Jamil, A.,
+              Madera, L., Strömstedt, A. A., Göransson, U., Liu, Y., Hoskin, D. W., Shaw, L. N., and Hicks, L. M.
+            </div>
+            <div class="pub-journal"><em>Anal Chem</em>, 89 (2), 1194–1201.</div>
+          </article>
+
+          <article class="pub-card fade-card" data-type="middle">
+            <div class="pub-header">
+              <div></div>
+              <span class="pub-year">2017</span>
+            </div>
+            <div class="pub-title">Probing the global kinome and phosphoproteome in Chlamydomonas reinhardtii via
+              sequential enrichment and quantitative proteomics</div>
+            <div class="pub-authors">Werth, E. G., <strong>McConnell E. W.</strong>, Gilbert, T. S., Lianez, I. C.,
+              Graves, L. M., Umen, J. G., and Hicks, L. M.</div>
+            <div class="pub-journal"><em>Plant J</em>, 89 (2), 416–426.</div>
+          </article>
+
+          <article class="pub-card fade-card" data-type="middle">
+            <div class="pub-header">
+              <div></div>
+              <span class="pub-year">2016</span>
+            </div>
+            <div class="pub-title">Time-dependent, glucose-regulated Arabidopsis Regulator of G-protein Signaling 1
+              network</div>
+            <div class="pub-authors">Jaiswal, D. K., Werth, E. G., <strong>McConnell, E. W.</strong>, Hicks, L. M., and
+              Jones, A. M.</div>
+            <div class="pub-journal"><em>Current Plant Biology</em>, 5, 25–35.</div>
+          </article>
+
+          <article class="pub-card fade-card" data-type="middle">
+            <div class="pub-header">
+              <div></div>
+              <span class="pub-year">2015</span>
+            </div>
+            <div class="pub-title">Quantifying reversible oxidation of protein thiols in photosynthetic organisms</div>
+            <div class="pub-authors">Slade, W. O., Werth, E. G., <strong>McConnell, E. W.</strong>, Alvarez, S., and
+              Hicks, L. M.</div>
+            <div class="pub-journal"><em>J Am Soc Mass Spectrom</em>, 26 (4), 631–640.</div>
+          </article>
+
+        </div><!-- /pub-list -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="footer-text">Evan W. McConnell, Ph.D. &mdash; Automation Scientist &amp; Software Developer &mdash;
+        Hillsborough, NC</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ── THEME TOGGLE ── */
+      const htmlEl = document.getElementById('html-root');
+      const themeBtn = document.getElementById('theme-toggle');
+      const DARK_KEY = 'ewmcc-theme';
+
+      function applyTheme(dark) {
+        if (dark) {
+          htmlEl.classList.add('dark');
+          themeBtn.textContent = '☀️';
+          themeBtn.setAttribute('aria-label', 'Switch to light mode');
+        } else {
+          htmlEl.classList.remove('dark');
+          themeBtn.textContent = '🌙';
+          themeBtn.setAttribute('aria-label', 'Switch to dark mode');
+        }
+      }
+
+      // Load persisted preference
+      const saved = localStorage.getItem(DARK_KEY);
+      if (saved === 'dark') {
+        applyTheme(true);
+      } else if (saved === 'light') {
+        applyTheme(false);
+      } else {
+        // Respect system preference
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(prefersDark);
+      }
+
+      themeBtn.addEventListener('click', function () {
+        const isDark = htmlEl.classList.contains('dark');
+        applyTheme(!isDark);
+        localStorage.setItem(DARK_KEY, !isDark ? 'dark' : 'light');
+      });
+
+      /* ── HAMBURGER MENU ── */
+      const hamburger = document.getElementById('hamburger');
+      const mobileNav = document.getElementById('mobile-nav');
+      let menuOpen = false;
+
+      hamburger.addEventListener('click', function () {
+        menuOpen = !menuOpen;
+        hamburger.setAttribute('aria-expanded', menuOpen);
+        if (menuOpen) {
+          mobileNav.classList.add('open');
+          mobileNav.style.display = 'flex';
+        } else {
+          mobileNav.classList.remove('open');
+        }
+      });
+
+      // Close mobile nav on link click
+      mobileNav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          menuOpen = false;
+          hamburger.setAttribute('aria-expanded', false);
+          mobileNav.classList.remove('open');
+        });
+      });
+
+      /* ── SCROLL SPY (IntersectionObserver) ── */
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-links a, #mobile-nav a');
+
+      function setActiveLink(id) {
+        navLinks.forEach(function (link) {
+          const href = link.getAttribute('href');
+          if (href === '#' + id) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      }
+
+      const spyObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            setActiveLink(entry.target.id);
+          }
+        });
+      }, {
+        rootMargin: '-20% 0px -70% 0px',
+        threshold: 0
+      });
+
+      sections.forEach(function (section) {
+        spyObserver.observe(section);
+      });
+
+      /* ── SCROLL FADE-IN ── */
+      const fadeCards = document.querySelectorAll('.fade-card');
+
+      const fadeObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            // Stagger children within the same parent
+            entry.target.classList.add('visible');
+            fadeObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        rootMargin: '0px 0px -60px 0px',
+        threshold: 0.05
+      });
+
+      fadeCards.forEach(function (card, i) {
+        // Stagger delay based on position
+        card.style.transitionDelay = (i % 6) * 60 + 'ms';
+        fadeObserver.observe(card);
+      });
+
+      /* ── PUBLICATION FILTER ── */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const pubCards = document.querySelectorAll('.pub-card');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+
+          // Update button states
+          filterBtns.forEach(function (b) {
+            b.classList.remove('active-filter');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active-filter');
+          btn.setAttribute('aria-pressed', 'true');
+
+          // Show/hide cards
+          pubCards.forEach(function (card) {
+            const type = card.getAttribute('data-type');
+            if (filter === 'all' || type === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      /* ── PRESENTATION TABS ── */
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetId = btn.getAttribute('aria-controls');
+
+          // Update buttons
+          tabBtns.forEach(function (b) {
+            b.classList.remove('active-tab');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active-tab');
+          btn.setAttribute('aria-selected', 'true');
+
+          // Update panels
+          tabPanels.forEach(function (panel) {
+            if (panel.id === targetId) {
+              panel.classList.add('active-panel');
+              panel.classList.add('visible'); // ensure fade-in
+            } else {
+              panel.classList.remove('active-panel');
+            }
+          });
+        });
+      });
+
+      /* ── DETAILS ACCORDION ARROW ── */
+      // Native <details> handles open/close; we just ensure the arrow rotates
+      document.querySelectorAll('details.role-details').forEach(function (det) {
+        det.addEventListener('toggle', function () {
+          const summary = det.querySelector('summary');
+          if (det.open) {
+            summary.innerHTML = summary.innerHTML.replace('Show responsibilities', 'Hide responsibilities');
+          } else {
+            summary.innerHTML = summary.innerHTML.replace('Hide responsibilities', 'Show responsibilities');
+          }
+        });
+      });
+
+      /* ── PRINT: expand all details ── */
+      window.addEventListener('beforeprint', function () {
+        document.querySelectorAll('details').forEach(function (d) {
+          d.setAttribute('open', '');
+        });
+        tabPanels.forEach(function (p) {
+          p.classList.add('active-panel');
+        });
+        pubCards.forEach(function (c) {
+          c.classList.remove('hidden');
+        });
+      });
+
+      window.addEventListener('afterprint', function () {
+        // Restore state after printing — leave as-is for simplicity
+      });
+
+    })();
+  </script>
+</body>
+
+</html>
