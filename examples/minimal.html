@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evan W. McConnell, Ph.D.</title>
+<style>
+  :root {
+    --color-bg: #FFFFFF;
+    --color-text: #000000;
+    --color-text-secondary: #333333;
+    --color-text-muted: #666666;
+    --color-border: #CCCCCC;
+    --color-surface: #F5F5F5;
+    --color-link: #444444;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-size-base: 1rem;
+    --font-size-sm: 0.875rem;
+    --font-size-xs: 0.75rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.75rem;
+    --font-size-2xl: 2.5rem;
+    --font-size-3xl: 3rem;
+    --line-height-base: 1.8;
+    --line-height-tight: 1.4;
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    --space-2xl: 5rem;
+    --nav-height: 56px;
+  }
+
+  html.dark {
+    --color-bg: #1A1A1A;
+    --color-text: #FFFFFF;
+    --color-text-secondary: #CCCCCC;
+    --color-text-muted: #999999;
+    --color-border: #333333;
+    --color-surface: #222222;
+    --color-link: #CCCCCC;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── NAV ── */
+  #top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    padding: 0 var(--space-lg);
+  }
+
+  .nav-inner {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  .nav-wordmark {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--color-text);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    list-style: none;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .nav-links a {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    text-decoration: underline;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links a.active {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-shrink: 0;
+  }
+
+  #theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    text-decoration: underline;
+    padding: 0;
+    letter-spacing: 0.02em;
+  }
+
+  #hamburger-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: var(--font-size-xs);
+    color: var(--color-text);
+    text-decoration: underline;
+    padding: 0;
+    letter-spacing: 0.02em;
+  }
+
+  #mobile-menu {
+    display: none;
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-md) var(--space-lg);
+    z-index: 99;
+  }
+
+  #mobile-menu.open {
+    display: block;
+  }
+
+  #mobile-menu ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  #mobile-menu a {
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  #mobile-menu a.active {
+    font-weight: 700;
+  }
+
+  /* ── LAYOUT ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+  }
+
+  section {
+    padding: var(--space-2xl) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  section:last-of-type {
+    border-bottom: none;
+  }
+
+  h2 {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-xl);
+    color: var(--color-text);
+  }
+
+  h3 {
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
+    color: var(--color-text);
+  }
+
+  h4 {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-xs);
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-md);
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  a {
+    color: var(--color-link);
+    text-decoration: underline;
+  }
+
+  ul {
+    list-style: disc;
+    padding-left: var(--space-lg);
+  }
+
+  li {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-sm);
+    line-height: var(--line-height-base);
+  }
+
+  li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    text-align: center;
+    padding: var(--space-2xl) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .hero-name {
+    font-size: var(--font-size-3xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: var(--line-height-tight);
+    margin-bottom: var(--space-md);
+    color: var(--color-text);
+  }
+
+  .hero-contact {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    line-height: 2;
+    margin-bottom: var(--space-md);
+  }
+
+  .hero-links {
+    font-size: var(--font-size-sm);
+    display: flex;
+    justify-content: center;
+    gap: var(--space-lg);
+    flex-wrap: wrap;
+  }
+
+  .hero-links a {
+    color: var(--color-link);
+    text-decoration: underline;
+  }
+
+  /* ── SUMMARY ── */
+  #summary {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ── SKILLS ── */
+  .skills-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .skills-list li {
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-base);
+  }
+
+  .skills-list li:last-child {
+    border-bottom: none;
+  }
+
+  .skills-list strong {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  /* ── EXPERIENCE ── */
+  .experience-entry {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .experience-entry:last-child {
+    margin-bottom: 0;
+  }
+
+  .experience-company {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: var(--space-xs);
+  }
+
+  .experience-role {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-xs);
+  }
+
+  .experience-meta {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+    letter-spacing: 0.02em;
+  }
+
+  .experience-description {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+    font-style: italic;
+  }
+
+  .experience-entry ul {
+    margin-top: var(--space-sm);
+  }
+
+  .experience-entry li strong {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .role-block {
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .role-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  /* ── EDUCATION ── */
+  .education-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .education-list li {
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .education-list li:last-child {
+    border-bottom: none;
+  }
+
+  .edu-degree {
+    font-weight: 700;
+    color: var(--color-text);
+    display: block;
+  }
+
+  .edu-institution {
+    color: var(--color-text-secondary);
+    display: block;
+  }
+
+  .edu-meta {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    display: block;
+  }
+
+  /* ── RESEARCH ── */
+  .research-entry {
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .research-entry:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .research-role {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .research-meta {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+    line-height: var(--line-height-base);
+  }
+
+  .research-entry li strong {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  /* ── AWARDS ── */
+  .awards-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .awards-list li {
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    align-items: baseline;
+  }
+
+  .awards-list li:last-child {
+    border-bottom: none;
+  }
+
+  .award-name {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .award-year {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+  }
+
+  .award-org {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+  }
+
+  /* ── PRESENTATIONS ── */
+  .presentations-group {
+    margin-bottom: var(--space-xl);
+  }
+
+  .presentations-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .presentations-group h3 {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .presentations-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .presentations-list li {
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+  }
+
+  .presentations-list li:last-child {
+    border-bottom: none;
+  }
+
+  .pres-title {
+    font-weight: 700;
+    color: var(--color-text);
+    display: block;
+  }
+
+  .pres-meta {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    display: block;
+  }
+
+  .pres-description {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-top: var(--space-xs);
+    display: block;
+  }
+
+  /* ── PUBLICATIONS ── */
+  .publications-group {
+    margin-bottom: var(--space-xl);
+  }
+
+  .publications-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .publications-group h3 {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .publications-list {
+    list-style: none;
+    padding-left: 0;
+    counter-reset: pub-counter;
+  }
+
+  .publications-list li {
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-base);
+    counter-increment: pub-counter;
+    padding-left: var(--space-lg);
+    position: relative;
+  }
+
+  .publications-list li::before {
+    content: counter(pub-counter) ".";
+    position: absolute;
+    left: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    top: var(--space-md);
+  }
+
+  .publications-list li:last-child {
+    border-bottom: none;
+  }
+
+  .pub-authors {
+    color: var(--color-text-secondary);
+  }
+
+  .pub-authors strong {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .pub-title {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .pub-journal {
+    font-style: italic;
+    color: var(--color-text-muted);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: var(--space-xl) var(--space-lg);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--space-lg);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    :root {
+      --font-size-3xl: 2rem;
+      --font-size-2xl: 1.5rem;
+    }
+
+    #top-nav {
+      padding: 0 var(--space-md);
+    }
+
+    .nav-links {
+      display: none;
+    }
+
+    #hamburger-btn {
+      display: inline;
+    }
+
+    main {
+      padding: 0 var(--space-md);
+    }
+
+    section {
+      padding: var(--space-xl) 0;
+    }
+
+    .hero-links {
+      gap: var(--space-md);
+    }
+
+    .awards-list li {
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    :root {
+      --color-bg: #FFFFFF;
+      --color-text: #000000;
+      --color-text-secondary: #333333;
+      --color-text-muted: #666666;
+      --color-border: #CCCCCC;
+    }
+
+    #top-nav,
+    #mobile-menu,
+    #hamburger-btn,
+    #theme-toggle {
+      display: none !important;
+    }
+
+    body {
+      font-size: 11pt;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 100%;
+      padding: 0;
+      margin: 0.5in;
+    }
+
+    section {
+      page-break-inside: avoid;
+      padding: 1rem 0;
+    }
+
+    h2 {
+      page-break-before: always;
+    }
+
+    h2:first-of-type {
+      page-break-before: avoid;
+    }
+
+    a {
+      color: #000000;
+      text-decoration: underline;
+    }
+
+    .hero-name {
+      font-size: 24pt;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── TOP NAV ── -->
+<nav id="top-nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-wordmark">Evan W. McConnell</a>
+
+    <ul class="nav-links" id="nav-links-list">
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#presentations">Presentations</a></li>
+      <li><a href="#publications">Publications</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <button id="theme-toggle" aria-label="Toggle dark/light mode">Dark</button>
+      <button id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── MOBILE MENU ── -->
+<div id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+  <ul>
+    <li><a href="#summary">Summary</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#presentations">Presentations</a></li>
+    <li><a href="#publications">Publications</a></li>
+  </ul>
+</div>
+
+<main>
+
+  <!-- ── HERO ── -->
+  <header id="hero" role="banner">
+    <h1 class="hero-name">Evan W. McConnell, Ph.D.</h1>
+    <div class="hero-contact">
+      (336) 447-8659<br>
+      <a href="mailto:ewmcconnell@gmail.com">ewmcconnell@gmail.com</a><br>
+      Hillsborough, NC 27278
+    </div>
+    <div class="hero-links">
+      <a href="https://www.linkedin.com/in/ewmcc/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/ewmcc" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=i1eAiXMAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+    </div>
+  </header>
+
+  <!-- ── SUMMARY ── -->
+  <section id="summary" aria-labelledby="summary-heading">
+    <h2 id="summary-heading">Professional Summary</h2>
+    <p>Automation scientist and software developer with a Ph.D. in Analytical Chemistry and 6+ years of industry experience developing data-driven solutions in clinical diagnostics and laboratory R&D. Experienced in R/Python-based analytics, workflow automation, structured data processing, and AI/ML-enabled laboratory applications within regulated healthcare environments.</p>
+    <p>Proven track record translating complex laboratory and operational data into scalable software, reporting, and analytical workflows. Strong collaborator with experience supporting cross-functional teams through data visualization, exploratory analysis, automation, and technical communication.</p>
+  </section>
+
+  <!-- ── SKILLS ── -->
+  <section id="skills" aria-labelledby="skills-heading">
+    <h2 id="skills-heading">Technical Skills</h2>
+    <ul class="skills-list">
+      <li><strong>Programming:</strong> Python, R, SQL, JavaScript, HTML/CSS, AutoIt, VBScript, VBA, Shell Scripting</li>
+      <li><strong>Data Engineering:</strong> ETL pipeline design, instrument/device data ingestion, data validation workflows, structured data processing</li>
+      <li><strong>Cloud &amp; Data Platforms:</strong> AWS (Bedrock, Redshift, S3), Apache Spark, Docker, RESTful APIs</li>
+      <li><strong>Frameworks &amp; Tools:</strong> LangChain, Shiny, Flask, FastAPI, Git/GitHub, Web Scraping</li>
+      <li><strong>Compliance &amp; Governance:</strong> GxP, CLIA, CAP; data governance and security in regulated healthcare environments</li>
+      <li><strong>AI &amp; Data Science:</strong> Exploratory data analysis, anomaly detection, statistical analysis, LLM-driven pipelines, supervised machine learning workflows, automated analytical reporting</li>
+      <li><strong>Robots &amp; Instruments:</strong> Hamilton STAR (VENUS/HSL), Tecan EVO (EVOware), LC-MS/MS, ICP-MS, Flow Cytometry</li>
+    </ul>
+  </section>
+
+  <!-- ── EXPERIENCE ── -->
+  <section id="experience" aria-labelledby="experience-heading">
+    <h2 id="experience-heading">Work Experience</h2>
+
+    <article class="experience-entry">
+      <div class="experience-company">Labcorp</div>
+      <div class="experience-meta">Burlington, NC</div>
+
+      <div class="role-block">
+        <div class="experience-role">Scientist II</div>
+        <div class="experience-meta">2023–Present</div>
+        <p class="experience-description">Lead automation scientist for Corporate R&D supporting clinical toxicology and specialty diagnostics at Labcorp's Center for Esoteric Testing.</p>
+        <ul>
+          <li><strong>Architect and deploy end-to-end laboratory automation</strong> integrating robotic liquid handlers, analytical instruments, centralized data infrastructure, and reporting pipelines to support scalable, reproducible clinical workflows.</li>
+          <li><strong>Develop internal software and data systems</strong> for workflow orchestration, real-time monitoring dashboards, automated run-list generation, and streamlined analytical data review, reducing manual intervention and improving operational efficiency.</li>
+          <li><strong>Lead advanced analytics initiatives</strong> using deterministic programs and LLM-based pipelines for structured report generation, chromatographic anomaly detection, and large-scale data analysis.</li>
+          <li><strong>Provide technical and strategic leadership</strong> for the R&D Automation Group by supervising staff, mentoring technical contributors, defining cross-functional automation strategy, and co-developing internal AI training on LLMs, APIs, and agent-based systems.</li>
+        </ul>
+      </div>
+
+      <div class="role-block">
+        <div class="experience-role">Scientist I</div>
+        <div class="experience-meta">2019–2023</div>
+        <p class="experience-description">Contributed to novel assay development and validation in a regulated clinical laboratory environment, with a growing focus on automation as a tool for improving throughput, reproducibility, and compliance.</p>
+        <ul>
+          <li><strong>Developed and validated LC-MS/MS clinical assays</strong> from feasibility through implementation under regulated environment and GxP standards.</li>
+          <li><strong>Built automated sample preparation workflows</strong> using Hamilton STAR and Tecan Freedom EVO robotics for high-throughput clinical testing.</li>
+          <li><strong>Authored scripts and software utilities</strong> for data parsing, run-list generation, and reporting - bridging bench science with programmatic problem-solving and laying the groundwork for a dedicated automation role.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- ── EDUCATION ── -->
+  <section id="education" aria-labelledby="education-heading">
+    <h2 id="education-heading">Education</h2>
+    <ul class="education-list">
+      <li>
+        <span class="edu-degree">Ph.D. — Analytical Chemistry</span>
+        <span class="edu-institution">University of North Carolina at Chapel Hill</span>
+        <span class="edu-meta">Chapel Hill, NC | 2014–2019</span>
+      </li>
+      <li>
+        <span class="edu-degree">B.S. — Chemistry (summa cum laude)</span>
+        <span class="edu-institution">University of Alabama</span>
+        <span class="edu-meta">Tuscaloosa, AL | 2010–2014</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ── RESEARCH ── -->
+  <section id="research" aria-labelledby="research-heading">
+    <h2 id="research-heading">Research Experience</h2>
+
+    <article class="research-entry">
+      <div class="research-role">Graduate Research Assistant | 2014–2019</div>
+      <div class="research-meta">
+        Dr. Leslie M. Hicks' Laboratory<br>
+        University of North Carolina at Chapel Hill
+      </div>
+      <ul>
+        <li><strong>Developed bioinformatic pipelines in R and Python</strong> to process and summarize large-scale quantitative proteomics datasets for biological discovery.</li>
+        <li><strong>Applied LC-MS/MS-based quantitative proteomics</strong> with chemical enrichment methods targeting post-translational modifications, including reversible cysteine oxidation and phosphorylation.</li>
+      </ul>
+    </article>
+
+    <article class="research-entry">
+      <div class="research-role">Research Assistant | 2016–2017</div>
+      <div class="research-meta">
+        Mass Spectrometry Core Laboratory<br>
+        University of North Carolina at Chapel Hill
+      </div>
+      <ul>
+        <li><strong>Developed tailored analytical methods</strong> for a broad range of academic and industry samples, demonstrating versatility across varied project demands.</li>
+        <li><strong>Validated and launched an LC-SRM panel assay</strong> for quantification of major phytohormones across plant species and tissues.</li>
+      </ul>
+    </article>
+
+    <article class="research-entry">
+      <div class="research-role">Undergraduate Research Assistant | 2011–2014</div>
+      <div class="research-meta">
+        Dr. Laura S. Busenlehner's Laboratory<br>
+        University of Alabama
+      </div>
+      <ul>
+        <li><strong>Applied H/D exchange LC-MS/MS</strong> to characterize cadmium exposure as an agonist of human estrogen receptor-α, building foundational mass spectrometry and data analysis skills.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ── AWARDS ── -->
+  <section id="awards" aria-labelledby="awards-heading">
+    <h2 id="awards-heading">Awards &amp; Fellowships</h2>
+    <ul class="awards-list">
+      <li>
+        <span class="award-name">CSO R&amp;D Laboratorian of the Year</span>
+        <span class="award-year">(2023)</span>
+        <span class="award-org">Labcorp</span>
+      </li>
+      <li>
+        <span class="award-name">Summer Fellowship in Analytical Chemistry</span>
+        <span class="award-year">(2019)</span>
+        <span class="award-org">Eastman Chemical Company</span>
+      </li>
+      <li>
+        <span class="award-name">Edmister Floyd Student Teaching Award</span>
+        <span class="award-year">(2018)</span>
+        <span class="award-org">UNC-Chapel Hill</span>
+      </li>
+      <li>
+        <span class="award-name">James T. Dobbins Fellowship</span>
+        <span class="award-year">(2018)</span>
+        <span class="award-org">UNC-Chapel Hill</span>
+      </li>
+      <li>
+        <span class="award-name">Matthew Stuart Morrison Summer Fellowship</span>
+        <span class="award-year">(2014)</span>
+        <span class="award-org">UNC-Chapel Hill</span>
+      </li>
+      <li>
+        <span class="award-name">Outstanding Chemistry Undergraduate Student Award</span>
+        <span class="award-year">(2013)</span>
+        <span class="award-org">University of Alabama</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ── PRESENTATIONS ── -->
+  <section id="presentations" aria-labelledby="presentations-heading">
+    <h2 id="presentations-heading">Presentations</h2>
+
+    <div class="presentations-group">
+      <h3>Short Courses</h3>
+      <ul class="presentations-list">
+        <li>
+          <span class="pres-title">Automation 201: Streamlining Clinical Lab Workflows</span>
+          <span class="pres-meta">MSACL Annual Conference &amp; Exhibits (2025) | Montreal, Canada</span>
+          <span class="pres-description">CME-certified, 12-hour course covering automated liquid handling systems, laboratory data flow, instrument integration, and human-centered design for clinical automation.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="presentations-group">
+      <h3>Oral Presentations</h3>
+      <ul class="presentations-list">
+        <li>
+          <span class="pres-title">Labcorp R&amp;D Summit</span>
+          <span class="pres-meta">(2023, 2026) | Morrisville, NC</span>
+        </li>
+        <li>
+          <span class="pres-title">UNC Mass Spectrometry Seminar Series</span>
+          <span class="pres-meta">(2019) | Chapel Hill, NC</span>
+        </li>
+        <li>
+          <span class="pres-title">MCBIOS Conference</span>
+          <span class="pres-meta">(2018) | Starkville, MS</span>
+        </li>
+        <li>
+          <span class="pres-title">Triangle Area Mass Spectrometry (TAMS) Discussion Group</span>
+          <span class="pres-meta">(2018) | RTP, NC</span>
+        </li>
+        <li>
+          <span class="pres-title">UNC Proteomics Discussion Group</span>
+          <span class="pres-meta">(2016) | Chapel Hill, NC</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="presentations-group">
+      <h3>Poster Presentations</h3>
+      <ul class="presentations-list">
+        <li>
+          <span class="pres-title">SLAS International Conference</span>
+          <span class="pres-meta">(2024) | Boston, MA</span>
+        </li>
+        <li>
+          <span class="pres-title">MSACL Annual Conference</span>
+          <span class="pres-meta">(2023) | Monterrey, CA</span>
+        </li>
+        <li>
+          <span class="pres-title">ASMS Conference on Mass Spectrometry and Allied Topics</span>
+          <span class="pres-meta">(2016, 2018, 2019, 2022)</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── PUBLICATIONS ── -->
+  <section id="publications" aria-labelledby="publications-heading">
+    <h2 id="publications-heading">Publications</h2>
+
+    <div class="publications-group">
+      <h3>First Author</h3>
+      <ol class="publications-list">
+        <li>
+          <span class="pub-authors"><strong>McConnell, E. W.</strong>, Smythers, A. L., and Hicks, L. M.</span>
+          (2020)
+          <span class="pub-title">Maleimide-Based Chemical Proteomics for Quantitative Analysis of Cysteine Reactivity.</span>
+          <span class="pub-journal">J Am Soc Mass Spectrom</span>, 31 (8), 1697–1705.
+        </li>
+        <li>
+          <span class="pub-authors"><strong>McConnell, E. W.</strong>, Berg, P., Westlake, T. J., Wilson, K. M., Popescu, G. V., Hicks, L. M., and Popescu, S. C.</span>
+          (2019)
+          <span class="pub-title">Proteome-wide analysis of cysteine reactivity during effector-triggered immunity.</span>
+          <span class="pub-journal">Plant Physiol</span>, 179 (4), 1248–1264.
+        </li>
+        <li>
+          <span class="pub-authors"><strong>McConnell, E. W.</strong>, Werth, E. G., and Hicks, L. M.</span>
+          (2018)
+          <span class="pub-title">The phosphorylated redox proteome of Chlamydomonas reinhardtii: Revealing novel means for regulation of protein structure and function.</span>
+          <span class="pub-journal">Redox Biol</span>, 17, 35–46.
+        </li>
+      </ol>
+    </div>
+
+    <div class="publications-group">
+      <h3>Middle Author</h3>
+      <ol class="publications-list">
+        <li>
+          <span class="pub-authors">Chavez, J., <strong>McConnell, E. W.</strong>, Alcalde, R., Grover, A., Boles, D., Shuford, C. M., Grant, R. P., Valcour, A., and Wills, S.</span>
+          (2026).
+          <span class="pub-title">Automation and performance validation of the pooled donor basophil activation test for chronic urticaria using the Hamilton STAR system.</span>
+          <span class="pub-journal">J Immunol Methods</span>, 546, 114009.
+        </li>
+        <li>
+          <span class="pub-authors">Shuford, C. M., <strong>McConnell, E. W.</strong>, Dee S., and Grant R. P.</span>
+          (2023)
+          <span class="pub-title">Pre-analytical conditions influencing analysis of folate in dried plasma microsamples.</span>
+          <span class="pub-journal">J Mass Spectrom Adv Clin Lab</span>, 28, 1–8.
+        </li>
+        <li>
+          <span class="pub-authors">Smythers, A. L., Bhatnagar, N., Ha, C., Majumdar, P., <strong>McConnell, E. W.</strong>, Mohanasundaram, B., Hicks, L. M., Pandey, S.</span>
+          (2022)
+          <span class="pub-title">Abscisic acid-controlled redox proteome of Arabidopsis and its regulation by heterotrimeric Gβ protein.</span>
+          <span class="pub-journal">New Phytol</span>, 236 (2), 447–463.
+        </li>
+        <li>
+          <span class="pub-authors">Smythers, A. L., <strong>McConnell, E. W.</strong>, Lewis, H. C., Mubarek, S. N., and Hicks, L. M.</span>
+          (2020)
+          <span class="pub-title">Photosynthetic Metabolism and Nitrogen Reshuffling Are Regulated by Reversible Cysteine Thiol Oxidation Following Nitrogen Deprivation in Chlamydomonas.</span>
+          <span class="pub-journal">Plants</span>, 9 (6), 784.
+        </li>
+        <li>
+          <span class="pub-authors">Ford, M. M., Smythers, A. L., <strong>McConnell, E. W.</strong>, Lowery, S. C., Kolling, D. R. J., and Hicks, L. M.</span>
+          (2019)
+          <span class="pub-title">Inhibition of TOR in Chlamydomonas reinhardtii Leads to Rapid Cysteine Oxidation Reflecting Sustained Physiological Changes.</span>
+          <span class="pub-journal">Cells</span>, 8 (10), 1171.
+        </li>
+        <li>
+          <span class="pub-authors">Ford, M. M., Lawrence, S. R., Werth, E. G., <strong>McConnell, E. W.</strong>, and Hicks, L. M.</span>
+          (2020)
+          <span class="pub-title">Label-Free Quantitative Phosphoproteomics for Algae.</span>
+          <span class="pub-journal">Methods Mol Biol</span>, 2139, 197–211.
+        </li>
+        <li>
+          <span class="pub-authors">Berg, P., <strong>McConnell, E. W.</strong>, Hicks, L. M., Popescu, S. C., and Popescu, G. V.</span>
+          (2019)
+          <span class="pub-title">Evaluation of linear models and missing value imputation for the analysis of peptide-centric proteomics.</span>
+          <span class="pub-journal">BMC Bioinformatics</span>, 20 (2), 102.
+        </li>
+        <li>
+          <span class="pub-authors">Biswal, A. K., <strong>McConnell, E. W.</strong>, Werth, E. G., Lo, S. F., Yu, S. M., Hicks, L. M., and Jones, A. M.</span>
+          (2019)
+          <span class="pub-title">The Nucleotide-Dependent Interactome of Rice Heterotrimeric G-Protein α–Subunit.</span>
+          <span class="pub-journal">Proteomics</span>, 19 (9), e1800385.
+        </li>
+        <li>
+          <span class="pub-authors">Al-Barakati, H. J., <strong>McConnell, E. W.</strong>, Hicks, L. M., Poole, L. B., Newman, R. H., and KC, D. B.</span>
+          (2018)
+          <span class="pub-title">SVM-SulfoSite: A support vector machine based predictor for sulfenylation sites.</span>
+          <span class="pub-journal">Sci Rep</span>, 8 (1), 11288.
+        </li>
+        <li>
+          <span class="pub-authors">Werth, E. G., <strong>McConnell, E. W.</strong>, Lianez, I. C., Perrine, Z., Crespo, J. L., Umen, J. G., and Hicks, L. M.</span>
+          (2018)
+          <span class="pub-title">Investigating the effect of Target of Rapamycin kinase inhibition on the Chlamydomonas reinhardtii phosphoproteome: from known homologs to new targets.</span>
+          <span class="pub-journal">New Phytol</span>, 221 (1), 247–260.
+        </li>
+        <li>
+          <span class="pub-authors">Kirkpatrick, C. L., Broberg, C. A., McCool, E. N., Lee, W. J., Chao, A., <strong>McConnell, E. W.</strong>, Pritchard, D. A., Hebert, M., Fleeman, R., Adams, J., Jamil, A., Madera, L., Strömstedt, A. A., Göransson, U., Liu, Y., Hoskin, D. W., Shaw, L. N., and Hicks, L. M.</span>
+          (2017)
+          <span class="pub-title">The "PepSAVI-MS" Pipeline for Natural Product Bioactive Peptide Discovery.</span>
+          <span class="pub-journal">Anal Chem</span>, 89 (2), 1194–1201.
+        </li>
+        <li>
+          <span class="pub-authors">Werth, E. G., <strong>McConnell E. W.</strong>, Gilbert, T. S., Lianez, I. C., Graves, L. M., Umen, J. G., and Hicks, L. M.</span>
+          (2017)
+          <span class="pub-title">Probing the global kinome and phosphoproteome in Chlamydomonas reinhardtii via sequential enrichment and quantitative proteomics.</span>
+          <span class="pub-journal">Plant J</span>, 89 (2), 416–426.
+        </li>
+        <li>
+          <span class="pub-authors">Jaiswal, D. K., Werth, E. G., <strong>McConnell, E. W.</strong>, Hicks, L. M., and Jones, A. M.</span>
+          (2016)
+          <span class="pub-title">Time-dependent, glucose-regulated Arabidopsis Regulator of G-protein Signaling 1 network.</span>
+          <span class="pub-journal">Current Plant Biology</span>, 5, 25–35.
+        </li>
+        <li>
+          <span class="pub-authors">Slade, W. O., Werth, E. G., <strong>McConnell, E. W.</strong>, Alvarez, S., and Hicks, L. M.</span>
+          (2015)
+          <span class="pub-title">Quantifying reversible oxidation of protein thiols in photosynthetic organisms.</span>
+          <span class="pub-journal">J Am Soc Mass Spectrom</span>, 26 (4), 631–640.
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Evan W. McConnell, Ph.D. &mdash; ewmcconnell@gmail.com &mdash; Hillsborough, NC</p>
+</footer>
+
+<script>
+  (function () {
+    'use strict';
+
+    // ── THEME TOGGLE ──
+    var html = document.documentElement;
+    var themeBtn = document.getElementById('theme-toggle');
+    var stored = localStorage.getItem('theme');
+
+    function applyTheme(dark) {
+      if (dark) {
+        html.classList.add('dark');
+        themeBtn.textContent = 'Light';
+      } else {
+        html.classList.remove('dark');
+        themeBtn.textContent = 'Dark';
+      }
+    }
+
+    if (stored === 'dark') {
+      applyTheme(true);
+    } else if (stored === 'light') {
+      applyTheme(false);
+    } else {
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(prefersDark);
+    }
+
+    themeBtn.addEventListener('click', function () {
+      var isDark = html.classList.contains('dark');
+      applyTheme(!isDark);
+      localStorage.setItem('theme', !isDark ? 'dark' : 'light');
+    });
+
+    // ── HAMBURGER MENU ──
+    var hamburgerBtn = document.getElementById('hamburger-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
+
+    hamburgerBtn.addEventListener('click', function () {
+      var isOpen = mobileMenu.classList.contains('open');
+      mobileMenu.classList.toggle('open');
+      hamburgerBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    // Close mobile menu when a link is clicked
+    var mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        mobileMenu.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ── SCROLL SPY ──
+    var sections = document.querySelectorAll('main section[id]');
+    var navAnchors = document.querySelectorAll('#nav-links-list a, #mobile-menu a');
+
+    function setActive(id) {
+      navAnchors.forEach(function (a) {
+        if (a.getAttribute('href') === '#' + id) {
+          a.classList.add('active');
+        } else {
+          a.classList.remove('active');
+        }
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      }, {
+        rootMargin: '-20% 0px -70% 0px',
+        threshold: 0
+      });
+
+      sections.forEach(function (section) {
+        observer.observe(section);
+      });
+    }
+
+  })();
+</script>
+
+</body>
+</html>

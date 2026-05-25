@@ -1,6 +1,6 @@
 ﻿# Evan W. McConnell, Ph.D.
 
-[ewmcconnell@gmail.com](mailto:ewmcconnell@gmail.com) | Hillsborough, NC 27278
+(336) 447-8659 | [ewmcconnell@gmail.com](mailto:ewmcconnell@gmail.com) | Hillsborough, NC 27278
 
 [LinkedIn](https://www.linkedin.com/in/ewmcc/) |
 [GitHub](https://github.com/ewmcc) |
@@ -10,9 +10,9 @@
 
 ## Professional Summary
 
-Automation scientist and software developer with a Ph.D. in Analytical Chemistry and 6+ years of industry experience designing automated laboratory systems in clinical diagnostics. Lead automation scientist in R&D at Labcorp, architecting end-to-end workflows integrating liquid handling robotics, analytical instrumentation, and custom software for laboratory data pipelines and automated review.
+Automation scientist and software developer with a Ph.D. in Analytical Chemistry and 6+ years of industry experience developing data-driven solutions in clinical diagnostics and laboratory R&D. Experienced in R/Python-based analytics, workflow automation, structured data processing, and AI/ML-enabled laboratory applications within regulated healthcare environments.
 
-Recognized technical leader with strong publication record and a history of translating complex laboratory processes into production-grade automated workflows. Experienced in AI/ML applications for laboratory environments including LLM workflows, agent-based systems, and automated analytical reporting.
+Proven track record translating complex laboratory and operational data into scalable software, reporting, and analytical workflows. Strong collaborator with experience supporting cross-functional teams through data visualization, exploratory analysis, automation, and technical communication.
 
 ---
 
@@ -22,15 +22,15 @@ Recognized technical leader with strong publication record and a history of tran
 
 - **Data Engineering:** ETL pipeline design, instrument/device data ingestion, data validation workflows, structured data processing
 
-- **Cloud & Data Platforms:** AWS (Bedrock, Redshift, S3), Apache Spark, Docker, REST APIs
+- **Cloud & Data Platforms:** AWS (Bedrock, Redshift, S3), Apache Spark, Docker, RESTful APIs
 
 - **Frameworks & Tools:** LangChain, Shiny, Flask, FastAPI, Git/GitHub, Web Scraping
 
 - **Compliance & Governance:** GxP, CLIA, CAP; data governance and security in regulated healthcare environments
 
-- **AI & Data Science:** LLM-driven pipelines, agent-based systems, automated analytical reporting, anomaly detection
+- **AI & Data Science:** Exploratory data analysis, anomaly detection, statistical analysis, LLM-driven pipelines, supervised machine learning workflows, automated analytical reporting
 
-- **Robots & Instruments:** Hamilton STAR (VENUS/HSL), Tecan EVO (EVOware), LC-MS/MS, ICP-MS
+- **Robots & Instruments:** Hamilton STAR (VENUS/HSL), Tecan EVO (EVOware), LC-MS/MS, ICP-MS, Flow Cytometry
 
 ---
 
@@ -40,19 +40,15 @@ Recognized technical leader with strong publication record and a history of tran
 
 **Scientist II** | 2023–Present
 
-Lead automation scientist for Corporate R&D supporting clinical toxicology and specialty diagnostics at Labcorp's Center for Esoteric Testing, designing software and data infrastructure that integrates laboratory robotics, analytical instrumentation, and enterprise data systems.
+Lead automation scientist for Corporate R&D supporting clinical toxicology and specialty diagnostics at Labcorp's Center for Esoteric Testing.
 
-- **Architect end-to-end automation platforms** integrating Hamilton and Tecan robotics with LC-MS instrumentation and analytical data pipelines for scalable, reproducible clinical workflows.
+- **Architect and deploy end-to-end laboratory automation** integrating robotic liquid handlers, analytical instruments, centralized data infrastructure, and reporting pipelines to support scalable, reproducible clinical workflows.
 
-- **Design and deploy laboratory data infrastructure** connecting instruments to centralized databases, real-time monitoring dashboards, and automated reporting systems.
+- **Develop internal software and data systems** for workflow orchestration, real-time monitoring dashboards, automated run-list generation, and streamlined analytical data review, reducing manual intervention and improving operational efficiency.
 
-- **Develop internal automation software** to streamline workflows, eliminate manual data handling, and automate run-list generation and data review.
+- **Lead advanced analytics initiatives** using deterministic programs and LLM-based pipelines for structured report generation, chromatographic anomaly detection, and large-scale data analysis.
 
-- **Lead AI-driven initiatives** using LLM-based pipelines on AWS Bedrock for structured report generation and chromatographic anomaly detection across large LC-MS datasets.
-
-- **Provide technical leadership** for the R&D Automation Group, supervising one research associate and mentoring a programmer analyst while defining cross-departmental automation strategy.
-
-- **Co-developed and delivered internal AI training** covering LLM architectures, Amazon Bedrock, APIs, and agent-based automation systems.
+- **Provide technical and strategic leadership** for the R&D Automation Group by supervising staff, mentoring technical contributors, defining cross-functional automation strategy, and co-developing internal AI training on LLMs, APIs, and agent-based systems.
 
 **Scientist I** | 2019–2023
 
@@ -121,7 +117,7 @@ Dr. Laura S. Busenlehner’s Laboratory
 - CME-certified, 12-hour course covering automated liquid handling systems, laboratory data flow, instrument integration, and human-centered design for clinical automation.
 
 ### Oral Presentations
-**Labcorp R&D Summit** (2023) | Morrisville, NC  
+**Labcorp R&D Summit** (2023, 2026) | Morrisville, NC  
 **UNC Mass Spectrometry Seminar Series** (2019) | Chapel Hill, NC  
 **MCBIOS Conference** (2018) | Starkville, MS  
 **Triangle Area Mass Spectrometry (TAMS) Discussion Group** (2018) | RTP, NC  
