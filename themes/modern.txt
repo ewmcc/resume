@@ -12,7 +12,7 @@ fully interactive, self-contained HTML portfolio page that showcases the power o
 - Generous micro-typography: refined letter-spacing on headings (+0.5px to +1px), relaxed line-height (1.6–1.8) on body text, optical sizing
 - Subtle, refined color accents: use the secondary color sparingly for links, buttons, and highlights
 - Smooth CSS transitions (200–400ms cubic-bezier ease) on ALL interactive elements
-- Card design: soft shadows (0 2px 8px rgba(..., 0.08)), minimal borders (1px subtle gray), generous internal padding
+- Card design: soft shadows (0 2px 8px rgba(..., 0.08)), minimal borders (1px subtle gray), generous internal padding, rounded corners (border-radius: 8-16px) throughout - soft and approachable, the opposite of hard-edged/blocky
 - Card hover effects: subtle translateY(-2px) + refined shadow elevation on hover/focus
 - Subtle fade-in-up animation for section cards as they enter the viewport (IntersectionObserver) with gentle ease-out timing
 - Glassmorphism nav bar with slight backdrop-filter blur and semi-transparent background, maintaining readability
@@ -28,7 +28,11 @@ Build the page with the following distinct regions:
    - Center: anchor links to every section (Summary, Skills, Experience, Education, Research, Awards, Presentations, Publications) in clean sans-serif
    - Right: Dark/Light mode toggle button (refined moon/sun icon, vanilla JS toggles class `dark` on <html>)
    - Active section highlight: use IntersectionObserver to add class `active` to the matching nav link as the user scrolls; style active link with subtle underline in secondary color
-   - On mobile (<768px): collapse section links into a minimalist hamburger menu (JS toggle)
+   - CRITICAL - nav must never clip or hide content: do NOT rely on a single `nowrap` row with `overflow-x: auto` and only a narrow (~768px) mobile breakpoint - with a wordmark plus 8 section links plus a toggle button, that combination silently clips or hides nav items on common laptop widths (roughly 768-1150px). Instead, choose ONE of:
+     (a) allow the nav bar's height to grow and let the center links wrap onto a second row on medium widths (no fixed nav height, no horizontal overflow scrolling), or
+     (b) move the collapse-to-hamburger breakpoint up to a width wide enough that the wordmark + all 8 links + the toggle button always fit on one line (test against this exact link count - typically needs 1100px or more, not 768px)
+     Every nav item must always be either fully visible or reachable via the hamburger menu - never silently scroll-clipped.
+   - On mobile/below the chosen breakpoint: collapse section links into a minimalist hamburger menu (JS toggle)
 
 2. HERO HEADER CARD
    - Full-width card with refined gradient background using the chosen palette (subtle, not overwhelming)

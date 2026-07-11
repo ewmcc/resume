@@ -1,6 +1,6 @@
 ﻿# Evan W. McConnell, Ph.D.
 
-(336) 447-8659 | [ewmcconnell@gmail.com](mailto:ewmcconnell@gmail.com) | Hillsborough, NC 27278
+[ewmcconnell@gmail.com](mailto:ewmcconnell@gmail.com) | Hillsborough, NC 27278
 
 [LinkedIn](https://www.linkedin.com/in/ewmcc/) |
 [GitHub](https://github.com/ewmcc) |
@@ -10,27 +10,25 @@
 
 ## Professional Summary
 
-Automation scientist and software developer with a Ph.D. in Analytical Chemistry and 6+ years of industry experience developing data-driven solutions in clinical diagnostics and laboratory R&D. Experienced in R/Python-based analytics, workflow automation, structured data processing, and AI/ML-enabled laboratory applications within regulated healthcare environments.
+Data scientist with a Ph.D. in Analytical Chemistry and 6+ years of industry experience building data pipelines, statistical models, and ML/AI-enabled applications in regulated clinical and R&D environments. Skilled in Python/R-based analytics, ETL pipeline design, and applying machine learning to large, complex scientific datasets - with deep domain grounding in laboratory instrumentation, structured/unstructured data curation, and cross-disciplinary collaboration.
 
-Proven track record translating complex laboratory and operational data into scalable software, reporting, and analytical workflows. Strong collaborator with experience supporting cross-functional teams through data visualization, exploratory analysis, automation, and technical communication.
+Proven track record translating complex operational and experimental data into scalable software, statistical analysis, and reporting infrastructure. Strong collaborator experienced bridging data science with subject-matter experts (chemists, clinicians, engineers) to turn raw data into decision-ready results.
 
 ---
 
 ## Technical Skills
 
-- **Programming:** Python, R, SQL, JavaScript, HTML/CSS, AutoIt, VBScript, VBA, Shell Scripting
+- **Programming:** Python, R, SQL, TypeScript
 
-- **Data Engineering:** ETL pipeline design, instrument/device data ingestion, data validation workflows, structured data processing
+- **Machine Learning & AI:** SciPy, Statsmodels, Scikit-learn, PyTorch, LangChain & LangGraph; unsupervised & supervised learning, NLP, time series analysis, RAG, prompt engineering
 
-- **Cloud & Data Platforms:** AWS (Bedrock, Redshift, S3), Apache Spark, Docker, RESTful APIs
+- **Data Engineering:** ETL pipeline design, relational (SQL, Postgres) and non-relational (MongoDB) databases, workflow orchestration, API development (FastAPI), data curation & QA for structured/unstructured data
 
-- **Frameworks & Tools:** LangChain, Shiny, Flask, FastAPI, Git/GitHub, Web Scraping
+- **Reports & Apps:** Jupyter Notebooks, Quarto, Plotly, Shiny, Streamlit, React 
 
-- **Compliance & Governance:** GxP, CLIA, CAP; data governance and security in regulated healthcare environments
+- **Cloud & Version Control:** AWS, Azure, Docker, Git/GitHub
 
-- **AI & Data Science:** Exploratory data analysis, anomaly detection, statistical analysis, LLM-driven pipelines, supervised machine learning workflows, automated analytical reporting
-
-- **Robots & Instruments:** Hamilton STAR (VENUS/HSL), Tecan EVO (EVOware), LC-MS/MS, ICP-MS, Flow Cytometry
+- **Domain Expertise:** Clinical toxicology & diagnostics data, laboratory automation (Hamilton STAR, Tecan EVO), LC-MS/MS, ICP-MS, flow cytometry; regulated data environments (GxP, CLIA, CAP)
 
 ---
 
@@ -40,25 +38,25 @@ Proven track record translating complex laboratory and operational data into sca
 
 **Scientist II** | 2023–Present
 
-Lead automation scientist for Corporate R&D supporting clinical toxicology and specialty diagnostics at Labcorp's Center for Esoteric Testing.
+Data science and automation lead for Corporate R&D at Labcorp's Center for Esoteric Testing, building data infrastructure and analytical pipelines behind clinical toxicology and specialty diagnostics workflows.
 
-- **Architect and deploy end-to-end laboratory automation** integrating robotic liquid handlers, analytical instruments, centralized data infrastructure, and reporting pipelines to support scalable, reproducible clinical workflows.
+- **Design and deploy end-to-end data pipelines** connecting robotic systems, analytical instruments, and centralized data infrastructure - engineering ETL processes that move data reliably between systems to support scalable, reproducible clinical workflows.
 
-- **Develop internal software and data systems** for workflow orchestration, real-time monitoring dashboards, automated run-list generation, and streamlined analytical data review, reducing manual intervention and improving operational efficiency.
+- **Build internal data systems and software** for workflow orchestration, real-time monitoring dashboards, automated data generation, and streamlined analytical data review, applying software engineering practices to reduce manual intervention and improve data quality.
 
-- **Lead advanced analytics initiatives** using deterministic programs and LLM-based pipelines for structured report generation, chromatographic anomaly detection, and large-scale data analysis.
+- **Lead advanced analytics initiatives** developing deterministic programs and LLM-based pipelines for structured report generation, statistical anomaly detection, and large-scale exploratory data analysis.
 
-- **Provide technical and strategic leadership** for the R&D Automation Group by supervising staff, mentoring technical contributors, defining cross-functional automation strategy, and co-developing internal AI training on LLMs, APIs, and agent-based systems.
+- **Provide technical and strategic leadership** by supervising staff, mentoring technical contributors, defining cross-functional data strategy, and co-developing internal training on LLMs, APIs, and agent-based systems.
 
 **Scientist I** | 2019–2023
 
-Contributed to novel assay development and validation in a regulated clinical laboratory environment, with a growing focus on automation as a tool for improving throughput, reproducibility, and compliance.
+Contributed to novel assay development and validation, with a growing focus on data-driven automation to improve throughput, reproducibility, and compliance.
 
-- **Developed and validated LC-MS/MS clinical assays** from feasibility through implementation under regulated environment and GxP standards.
+- **Developed and validated LC-MS/MS clinical assays** from feasibility through implementation, generating and interpreting large-scale analytical datasets under GxP standards.
 
-- **Built automated sample preparation workflows** using Hamilton STAR and Tecan Freedom EVO robotics for high-throughput clinical testing.
+- **Built automated sample preparation workflows** using Hamilton STAR and Tecan Freedom EVO robotics for high-throughput clinical testing, laying the groundwork for downstream data pipelines.
 
-- **Authored scripts and software utilities** for data parsing, run-list generation, and reporting - bridging bench science with programmatic problem-solving and laying the groundwork for a dedicated automation role.
+- **Authored scripts and software utilities** for data parsing, workflow generation, and reporting - early work bridging bench science with programmatic, data-centric problem-solving.
 
 ---
 
@@ -112,9 +110,9 @@ Dr. Laura S. Busenlehner’s Laboratory
 ## Presentations
 
 ### Short Courses
-**MSACL Annual Conference & Exhibits** (2025) | Montreal, Canada  
+**MSACL Annual Conference & Exhibits** (2025, 2026) | Montreal, Canada  
 *Automation 201: Streamlining Clinical Lab Workflows*  
-- CME-certified, 12-hour course covering automated liquid handling systems, laboratory data flow, instrument integration, and human-centered design for clinical automation.
+- CME-certified, 12-hour course training clinical lab professionals to plan and implement automation strategies, covering automated liquid handling, electronic data flow, programming fundamentals, and human-centered workflow design.
 
 ### Oral Presentations
 **Labcorp R&D Summit** (2023, 2026) | Morrisville, NC  

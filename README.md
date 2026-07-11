@@ -1,51 +1,49 @@
 # resume
 
-A Python script that converts a Markdown resume into a fully interactive, self-contained HTML portfolio page using Claude Sonnet 4.6 on AWS Bedrock - in a single API call, in about 4 minutes.
+A Python script that converts a Markdown resume into a self-contained HTML portfolio page using Claude on AWS Bedrock, via LangChain, in a single API call.
 
 ---
 
 ## Overview
 
-`md-html.py` reads `resume.md`, constructs a structured prompt, and sends it to Claude via LangChain + Amazon Bedrock. The model handles only visual presentation - all text, links, and data are preserved verbatim from the source. The output is written directly to `index.html`: a single file with all CSS and JavaScript inlined, no external dependencies.
+`md-html.py` reads `resume.md` and sends it to Claude via LangChain (`init_chat_model`) using the Bedrock Converse API. The model handles only visual presentation - all text, links, and data are preserved verbatim from the source. The output is written to `index.html`: a single file with all CSS and JavaScript inlined, no external dependencies.
 
 ---
 
 ## Themes
 
-Three design themes are included in the `themes/` folder. Set the active theme by modifying `ACTIVE_THEME` in `md-html.py`:
+Two design themes are included in the `themes/` folder. Set the active theme by changing `ACTIVE_THEME` in `md-html.py`:
 
 ### Available Themes
 
-- **`minimal`** - Clean, grayscale aesthetic with maximum whitespace. No animations, no colors (except optional single accent). Typography-driven, performance-first design. Ideal for traditional/formal resumes.
+- **`modern`** - Contemporary design with gradient accents, soft shadows, rounded cards, smooth transitions, and a glassmorphic nav bar. Emphasis on visual hierarchy and subtle animation.
 
-- **`modern`** - Contemporary design with gradient accents, smooth transitions, and glassmorphic UI elements. Emphasis on visual hierarchy and subtle animations. Best for creative/tech industries.
+- **`neobrutalism`** - Bold, structured design built on thick borders and hard offset drop-shadows instead of soft shadows or gradients. Uses a muted, multi-color block palette (off-white paper, slate ink, plus sage, terracotta, ochre, and slate-blue accents assigned to different sections) rather than the loud neon typically associated with neobrutalism.
 
-- **`retro`** - Authentic 1990s Windows 95/98-inspired UI with bright yellow (#FFFF00), black borders, and beveled 3D buttons. Hard drop shadows, monospace typography, and classic system UI patterns. Perfect for showcasing personality and standing out.
-
-Each theme includes its own design system (colors, typography, spacing), component styling (buttons, cards, timeline, tabs), and JavaScript behaviors (dark mode, scroll-spy, accordions), all specified in the theme's system prompt.
+Each theme includes its own design system (colors, typography, spacing), component styling (buttons, cards, timeline, tabs), and JavaScript behaviors (dark mode, scroll-spy, accordions), specified in the theme's system prompt.
 
 ---
 
 ## How It Works
 
-1. **Load** - reads `resume.md` as plain text
+1. **Load** - reads `resume.md` and the selected theme's system prompt as plain text
 2. **Prompt** - sends a two-part message to Claude:
-   - A detailed **system prompt** specifying a full design system (CSS custom properties, light/dark mode, print stylesheet), 10 named page regions (sticky nav, hero, skills pills, vertical timeline, tabbed presentations, filtered publications, etc.), and all required vanilla JS behaviors - plus a strict instruction to preserve every word and link unchanged
+   - A **system prompt** specifying the design system (CSS custom properties, light/dark mode, print stylesheet), page regions (nav, hero, skills, experience timeline, education, presentations, publications, etc.), required JS behaviors, and an instruction to preserve every word and link unchanged
    - A **human message** delivering the raw Markdown content
 3. **Write** - strips any accidental code fences from the response and saves the result to `index.html`
 
 ### Why the system prompt is designed this way
 
-Front-loading all architectural constraints - section IDs, ARIA roles, responsive breakpoints, print media rules, JS interaction patterns - into the system message means Claude can produce a production-quality, fully integrated page in a single pass with no follow-up iteration. The separation between system (structure/design) and human (content) messages also reinforces the content-preservation constraint at the model level.
+Front-loading the architectural constraints - section IDs, ARIA roles, responsive breakpoints, print media rules, JS interaction patterns - into the system message lets Claude produce a fully integrated page in a single pass with no follow-up iteration. Separating system (structure/design) from human (content) messages also reinforces the content-preservation constraint at the model level.
 
 ---
 
 ## Output
 
-A ~74 KB, fully self-contained `index.html` including:
+A self-contained `index.html` including:
 - CSS design system with light and dark mode (CSS custom properties, no frameworks)
-- Sticky frosted-glass nav with scroll-spy and mobile hamburger menu
-- Animated hero header, skill pill badges, vertical experience timeline with accordions
+- Sticky nav with scroll-spy and mobile hamburger menu
+- Hero header, skills section, vertical experience timeline with accordions
 - Tabbed presentations section and filterable publications list
 - Print stylesheet that expands all accordions, removes UI chrome, and reformats to single column
 
@@ -53,30 +51,17 @@ A ~74 KB, fully self-contained `index.html` including:
 
 ## Cost Estimate
 
-Using Claude Sonnet 4.6 on AWS Bedrock (pay-per-token, no subscription):
+Approximate cost using Claude on AWS Bedrock (pay-per-token pricing). Actual token counts vary with resume length and theme prompt size, and rates may change over time - check current Bedrock pricing before relying on these numbers.
 
-| | Tokens | Rate | Cost |
+| | Tokens (approx.) | Rate | Cost (approx.) |
 |---|---|---|---|
-| Input (system prompt + resume) | ~5,100 | $3 / MTok | ~$0.02 |
-| Output (full HTML page) | ~23,500 | $15 / MTok | ~$0.35 |
-| **Total** | | | **~$0.37** |
+| Input (system prompt + resume) | ~5,000 | $3 / MTok | ~$0.02 |
+| Output (full HTML page) | ~20,000-25,000 | $15 / MTok | ~$0.30-0.40 |
+| **Total** | | | **~$0.30-0.40 per run** |
 
 ---
 
-## Time & Cost Savings
-
-Building the equivalent page manually - sticky nav, vertical timeline, tabbed UI, publication filter, dark mode, print CSS, accessibility markup - would take a skilled front-end developer **8–12 hours**, or roughly **$800–$1,500** at typical contractor rates.
-
-This script produces equivalent output for **~$0.37 in about 4 minutes**. The one-time upfront cost is the ~1 hour invested in writing the system prompt, which is reusable across any Markdown resume.
-
-| Approach | Time | Cost |
-|---|---|---|
-| Manual front-end development | 8–12 hrs | $800–$1,500 |
-| This script | ~4 min | ~$0.37 |
-
----
-
-## Setup (Windows Only)
+## Setup
 
 ### 1. Create and Activate Virtual Environment
 
@@ -93,25 +78,11 @@ pip install -r requirements.txt
 
 ### 3. Configure AWS Credentials
 
-AWS credentials must be configured via one of the following methods:
-
-**Option A: Environment Variables (Recommended for CI/CD)**
 ```bash
 $env:AWS_ACCESS_KEY_ID = "your-access-key"
 $env:AWS_SECRET_ACCESS_KEY = "your-secret-key"
 $env:AWS_DEFAULT_REGION = "us-east-1"
 ```
-
-**Option B: Credentials File (~/.aws/credentials)**
-```ini
-[default]
-aws_access_key_id = your-access-key
-aws_secret_access_key = your-secret-key
-region = us-east-1
-```
-
-**Option C: IAM Role (if running on AWS infrastructure)**
-No configuration needed; AWS SDK will use the instance role.
 
 ## Usage
 
@@ -129,11 +100,11 @@ Reads `resume.md` → writes `index.html`.
 
 ### Selecting a Theme
 
-Open `md-html.py` and change the `ACTIVE_THEME` variable (line 23):
+Open `md-html.py` and change the `ACTIVE_THEME` variable:
 
 ```python
-# Theme selection: "retro", "modern", or "minimal"
-ACTIVE_THEME = "retro"
+# Theme selection: "modern" or "neobrutalism"
+ACTIVE_THEME = "neobrutalism"
 ```
 
 Then run the script. The chosen theme's system prompt will style the HTML according to its design system.
